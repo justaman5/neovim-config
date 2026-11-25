@@ -1,18 +1,7 @@
---vim.cmd("set expandtab")
-vim.cmd("set tabstop=4")
-vim.cmd("set softtabstop=4")
-vim.cmd("set shiftwidth=4")
-
-vim.opt.number = true
+require("config.opts")
+require("config.remaps")
 
 require("config.lazy")
-
-vim.api.nvim_create_user_command("Dashboard", function()
-	if vim.bo.modified then
-		Snacks.notifier("WARNING!\n\nUnsaved changes in current buffer", { level = "warn" })
-	end
-	Snacks.dashboard()
-end, { desc = "Open snacks dashboard" })
 --
 --[[
 	* treesitter or some kind of it and organize it better to know how to install and uninstall ( NOT INSTALLED )
