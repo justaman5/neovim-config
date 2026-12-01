@@ -1,36 +1,155 @@
-------------------------------// DASHBOARD \\---------------------------------
+--[[
+		snacks.nvim = a group of very helpful packages for neovim like a dashboard, file explorer and more stuff
 
-local DASHBOARD_WELCOME_MESSAGES = {
-	"\n\nWelcome back, JustAMan.\n\nReady to continue your projects?\n\n",
-	"\n\nSystems online, JustAMan.\n\nLet's make something cool today.\n\n",
-	"\n\nGood to see you, JustAMan.\n\nWhich bug are we turning into a feature?\n\n",
-	"\n\nNeovim is warmed up, JustAMan.\n\nTime to write code at the speed of thought.\n\n",
-	"\n\nBack in the terminal, JustAMan.\n\nFocus mode on, let's build.\n\n",
-	"\n\nReady when you are, JustAMan.\n\nLets hope your builds are fast without bugs!\n\n",
-	"\n\nAnother session begins, JustAMan.\n\nGrab a coffee, we are gonna make some commits today, right?\n\n",
-	"\n\nWorkspace loaded, JustAMan.\n\nWhat are we making today?\n\n",
+			animate -> for doing animations with over 45 easing functions
+			bigfile -> disables certain stuff like lsp for very big files normally more than 1MB of size (more than 15,000 lines of code)
+			bufdelete -> closes buffers without closing the window layout
+			dashboard -> show a cool window when opening neovim
+			debug -> idk tbh i think it just helps debug plugins errors, useful for plugins devs
+			dim -> detects and highlights better where the blocks of code the cursor is pointing and makes the other blocks less visible
+			explorer -> file explorer / picker
+			git -> git utilities
+			gitbrowse -> open the current file or selected line in the url github or gitlab file
+			image -> image viewer using kitty image protocol (supported for kitty, ghostty, wezterm), must have imagemagick installed system wide
+			indent -> show lines	 on the left that highlight depending on the scope
+			input -> better vim input ui
+			layout -> define window layouts
+			lazygit -> better lazygit ui for neovim
+			notifier -> better notifier ui
+			picker -> find files like telescope but much better and performant
+			profiler -> mesure much better how much it takes each process
+			quickfile -> when doing nvim somefile.txt, it will load the file as fast as possible before loading the plugins
+			rename -> lsp integrated file renaming to notify when a file has thier name changes
+			scope -> detects all scope and selects it
+			scratch -> saved buffer to run and test lua code
+			scroll -> smooth scrolling 
+			statuscolumn -> prettier statuscolumn from the left with marks and such
+			terminal -> create and toggle terminal window splits easily
+			toggle -> define options of snacks or neovim and create a keymap with it so for exemple toggle relative number opt and map it to<leader>tR
+			util -> helpful utilities, specially for plugin creation
+			win -> easily and create and manage floating windows and splits
+			words -> auto-show lsp references and easily navigate between them
+			zen -> enables zen mode to avoid distractions
+--]]
+
+---------------------------------// SNACKS KEYBINDS \\-------------------------------
+
+local function snacks_toggle_keybinds()
+	Snacks.toggle.option("relativenumber", { name = "Relative number" }):map("<leader>uL")
+	Snacks.toggle.line_number():map("<leader>ul")
+
+	Snacks.toggle.dim():map("<leader>uD")
+	Snacks.toggle.indent():map("<leader>ug")
+end
+
+local SNACKS_KEYBINDS = {	
+	{ "<leader>se", function() require("snacks").explorer() end, desc = "Open file explorer"},
+	{ "<leader>sr", function() require("snacks").rename.rename_file() end, desc = "Fast rename current file"},
+	{ "<leader>sd", function() require("snacks").bufdelete() end, desc = "Delete buffer keeping the window open"},
+		
+	-- snacks picker
+	{ "<leader>pf", function() require("snacks").picker.files() end, desc = "Find files using [Snacks.picker]"},
+	{ "<leader>pc", function() require("snacks").picker.files({ cwd = vim.fn.stdpath("config") }) end, desc = "Find config file using [Snacks.picker]"},
+	{ "<leader>pg", function() require("snacks").picker.grep() end, desc = "Grep word"},
+	{ "<leader>pw", function() require("snacks").picker.grep_word() end, desc = "Search visual selection or Word", mode = { "n", "x" } },
+	{ "<leader>pk", function() require("snacks").picker.keymaps({ layout = "ivy"}) end, desc = "Search keymaps using [Snacks.picker]"},
+		
+	--git stuff 
+	{ "<leader>gbr", function() require("snacks").picker.git_branches({ layout = "select"}) end, desc = "Pick and switch git branches"},
+
+	--terminal stuff
+	{ "<leader>to", function() require("snacks").terminal.open(nil, { cwd = vim.fn.getcwd(), }) end, desc = "Open new terminal in cwd"},
+	{ "<leader>tt", function() require("snacks").terminal.toggle() end, desc = "Toggle new terminal"},
+		
+	--other utilities
+	{ "<leader>cs", function() require("snacks").picker.colorschemes({ layout = "ivy"}) end, desc = "Pick Color Schemes"},
+	{ "<leader>ph", function() require("snacks").picker.help() end, desc = "Help pages" },
+	{ "<leader>dh", function() 
+		if vim.bo.modified then
+			Snacks.notifier.notify("**WARNING!**\n - **Unsaved** changes in current buffer", "warn", { style = "compact", title = "Unsaved changes", })
+		end
+		Snacks.dashboard()
+	end, desc = "Open [Snacks.Dashboard]"},
+
+	{ "<leader>nh", function() Snacks.notifier.show_history({ filter = vim.log.levels.DEBUG }) end, desc = "Show Snack's notifications history." },
 }
 
-math.randomseed(os.time())
+
+--------------------------------// EXPLORER \\--------------------------------
+
+local EXPLORER_OPTS = { 
+	enabled = true, 
+	hidden = true,
+}
+
+---------------------------------// PICKER \\--------------------------------
+
+local PICKER_OPTS = { 
+	enabled = true, 
+	sources = {
+		files = {
+			hidden = true, --show dotfiles
+			ignored = true, --show gitignored files
+		},
+		grep = {
+			hidden = true,
+			ignored = true,
+		},
+		explorer = {
+			hidden = true,
+			ignored = true,
+		},
+	}, 
+}
+
+
+
+------------------------------// DASHBOARD \\---------------------------------
+
+local DASHBOARD_WELCOME_MESSAGES = {	
+	"\n\nWelcome back, JustAMan.\n\nReady to pick up where you left off?\n\n",
+	"\n\nAll systems online, JustAMan.\n\nLet's build something cool today.\n\n",
+	"\n\nGood to see you, JustAMan.\n\nWhich bug are we turning into a feature?\n\n",
+	"\n\nNeovim is warmed up, JustAMan.\n\nTime to code at the speed of thought.\n\n",
+	"\n\nBack in the terminal, JustAMan.\n\nFocus mode on. Let's build.\n\n",
+	"\n\nReady when you are, JustAMan.\n\nMay your builds be fast and your bugs few.\n\n",
+	"\n\nAnother session begins, JustAMan.\n\nGrab a coffee, we are gonna make some commits today, right?\n\n",
+	"\n\nWorkspace loaded, JustAMan.\n\nWhat are we making today?\n\n",
+
+	"\n\nWelcome back, my love. JustAMan.\n\nMahiru says.\n\n",
+	"\n\nWelcome back, Master JustAMan.\n\nFrederica says.\n\n",
+	"\n\nWelcome back, my love. JustAMan.\n\nMahiru says.\n\n",
+	"\n\nWelcome back, Master JustAMan.\n\nFrederica says.\n\n",
+	"\n\nWelcome back, my love. JustAMan.\n\nMahiru says.\n\n",
+	"\n\nWelcome back, Master JustAMan.\n\nFrederica says.\n\n",
+	"\n\nWelcome back, my love. JustAMan.\n\nMahiru says.\n\n",
+	"\n\nWelcome back, Master JustAMan.\n\nFrederica says.\n\n",
+}
+
+--just ignore im doing this here
+math.randomseed(os.time()) 
 
 local DASHBOARD_OPTS = {
-	keys = {
-      { icon = " ", key = "f", desc = "Find File", action = ":lua Snacks.dashboard.pick('files')" },
-      { icon = " ", key = "n", desc = "New File", action = ":ene | startinsert" },
-      { icon = " ", key = "g", desc = "Find Text", action = ":lua Snacks.dashboard.pick('live_grep')" },
-      { icon = " ", key = "r", desc = "Recent Files", action = ":lua Snacks.dashboard.pick('oldfiles')" },
-      { icon = " ", key = "c", desc = "Config", action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})" },
-      { icon = " ", key = "s", desc = "Restore Session", section = "session" },
-      { icon = "󰒲 ", key = "l", desc = "Lazy", action = ":Lazy", enabled = package.loaded.lazy ~= nil },
-      { icon = " ", key = "q", desc = "Quit", action = ":qa" },
-   },
+	preset = {
+		keys = {
+			{ icon = " ", key = "f", desc = "Find File", action = ":lua Snacks.dashboard.pick('files')" },
+			{ icon = " ", key = "n", desc = "New File", action = ":ene | startinsert" },
+			{ icon = " ", key = "g", desc = "Find Text", action = ":lua Snacks.dashboard.pick('live_grep')" },
+			{ icon = " ", key = "r", desc = "Recent Files", action = ":lua Snacks.dashboard.pick('oldfiles')" },
+			{ icon = " ", key = "c", desc = "Config", action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})" },
+			{ icon = " ", key = "s", desc = "Restore Session", section = "session" },
+			{ icon = "󰒲 ", key = "L", desc = "Lazy", action = ":Lazy", enabled = package.loaded.lazy ~= nil },
+			{ icon = "󰏓 ", key = "m", desc = "Mason", action = ":Mason" },
+			{ icon = " ", key = "q", desc = "Quit", action = ":qa" },
+		},
+	},	
 	sections = {
 		{ section = "header" },
 		{
       	pane = 2,
 			title = DASHBOARD_WELCOME_MESSAGES[math.random(1, #DASHBOARD_WELCOME_MESSAGES)],
       	height = 5,
-      	padding = 1,
+			padding = 1,
     	},
 		{ section = "keys", gap = 1, padding = 1 },
 		{ pane = 2, icon = " ", title = "Recent Files", section = "recent_files", indent = 2, padding = 1 },
@@ -69,13 +188,15 @@ return {
 	},
   
 	opts = {
-		bigfile = { enabled = true },
-		image = { enabled = true, },
 		dashboard = DASHBOARD_OPTS,
-		explorer = { enabled = false },
+		picker = PICKER_OPTS,
+		explorer = EXPLORER_OPTS,
+
+		bigfile = { enabled = true },
+		image = { enabled = true },
+		bufdelete = { enabled = true },
 		indent = { enabled = true },
 		input = { enabled = true }, 
-		picker = { enabled = true },
 		notifier = { enabled = true }, 
 		quickfile = { enabled = true },
 		scope = { enabled = true }, 
@@ -83,15 +204,16 @@ return {
 		statuscolumn = { enabled = true },
 		words = { enabled = true },
 		terminal = { enabled = true },
-		--lazygit = { enabled = true },
+
+		zen = { enabled = false },
+		lazygit = { enabled = false },
 	},
-	
-	init = function()
-		vim.api.nvim_create_user_command("Dashboard", function()
-			if vim.bo.modified then
-				Snacks.notifier("WARNING!\n\nUnsaved changes in current buffer", { level = "warn" })
-			end
-			Snacks.dashboard()
-		end, { desc = "Open snacks dashboard" })
+
+	keys = SNACKS_KEYBINDS,
+			
+	config = function(_, opts)
+		require("snacks").setup(opts)
+		
+		snacks_toggle_keybinds()
 	end,
 }

@@ -1,3 +1,8 @@
+--[[
+		which-key.nvim = shows commands options and descriptions when possible when doing something,
+		for exemple, showing available commands when pressing the leader key
+--]]
+
 return {
   "folke/which-key.nvim",
   event = "VeryLazy",

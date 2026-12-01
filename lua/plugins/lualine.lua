@@ -1,8 +1,17 @@
+--[[
+		lualine.nvim = a better replacement for the default status bar from the bottom
+--]]
+
 return {
-    'nvim-lualine/lualine.nvim',
-    dependencies = { 'nvim-tree/nvim-web-devicons' },
-	opts = { theme = 'ayu_dark' },
-	--config = function()
-	--	require('lualine').setup{theme = 'ayu_dark'}
-	--end,
+	'nvim-lualine/lualine.nvim',
+   dependencies = { 'nvim-tree/nvim-web-devicons' },
+
+	opts = { 
+		theme = 'ayu_dark',
+		options = {
+			disabled_filetypes = {
+				statusline = { "snacks_dashboard", },
+			},
+		},
+	},
 }

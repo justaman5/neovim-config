@@ -1,3 +1,7 @@
+--[[
+		bufferline.lua = shows a topbar for all active open files/buffers 
+--]]
+
 return {
 	'akinsho/bufferline.nvim',
 	version = "*",

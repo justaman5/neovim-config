@@ -1,3 +1,8 @@
+--[[
+		lazygit.nvim = tool to add cool UI when using lazygit in neovim
+		note that u must have the lazygit package installed via your system's package manager
+--]]
+
 return {
     "kdheepak/lazygit.nvim",
     lazy = true,
