@@ -14,15 +14,21 @@ return {
 	---@type blink.cmp.Config
 	opts = {
 		keymap = { preset = "default" },
-		completion = { documentation = { auto_show = false } },
+		completion = { documentation = { auto_show = true, auto_show_delay_ms = 200, } },
 
 		sources = {
+			-- lsp for lsp completion, path for path directory completion, snippets for short trigger that trigger actions, buffer for words on the active buffer
 			default = { "lsp", "path", "snippets", "buffer" },
 			per_filetype = {
-				lua = { inherit_defaults = true, "lazydev" },
+				lua = { inherit_defaults = true, "lazydev" },	-- adds default + only enable for lua files
+				markdown = { "lsp", "path", "snippets" },				-- no buffer words in markdown files
 			},
 			providers = {
 				lazydev = { name = "LazyDev", module = "lazydev.integrations.blink", score_offset = 100 }, -- priorize more lazydev recomendations
+				lsp = { score_offset = 50 },
+				snippets = { score_offset = 25, search_paths = { vim.fn.stdpath("config") .. "/snippets" }, },
+				path = { score_offset = 15 },
+				buffer = { score_offset = -10 },
 			},
 		},
 

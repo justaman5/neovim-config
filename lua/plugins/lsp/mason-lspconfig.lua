@@ -54,8 +54,17 @@ local function lsp_attach_keybinds(ev)
 	opts.desc = "Show documentation under cursor"
 	vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
 
-	opts.desc = "Force to restart the active LS"
-	vim.keymap.set("n", "<leader>rls", "<cmd>lsp restart<CR>", opts)
+	opts.desc = "Force to restart the active LSP"
+	vim.keymap.set("n", "<leader>lsr", "<cmd>lsp restart<CR>", opts)
+
+	opts.desc = "Rename symbol LSP"
+	vim.keymap.set("n", "<leader>rs", vim.lsp.buf.rename, opts)
+
+	opts.desc = "See available code actions"
+	vim.keymap.set({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, opts)
+
+	opts.desc = "Show line diagnostics"
+	vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float, opts)
 end
 
 -----------------------------------------// PLUGINS \\------------------------------------------

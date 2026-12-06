@@ -1,18 +1,17 @@
 --------------------------------// EXTERNAL \\-----------------------------
 
-local ObsidianFilesUtils = require("tools.obsidian-files")
+local obsidian_files_utils = require("tools.obsidian-files")
 
 -------------------------------// PLUGIN \\-------------------------------
 
 return {
-	"epwalsh/obsidian.nvim",
+	"obsidian-nvim/obsidian.nvim",
 
-	version = "*",  --use latest release instead of latest commit
-	lazy = true,
+	version = "*",
 	ft = "markdown",
-	dependencies = {"nvim-lua/plenary.nvim",},
 
 	opts = {
-		workspaces = ObsidianFilesUtils.workspaces(),
+		workspaces = obsidian_files_utils.workspaces(),
+		legacy_commands = false,
 	},
 }
