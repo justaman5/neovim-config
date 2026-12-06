@@ -25,12 +25,13 @@ require("lazy").setup({
 	spec = {
 		{ import = "plugins.external" },	-- must load external packages first
 		{ import = "plugins" },
-		{ import = "plugins.treesitter_plugins" },
+		{ import = "plugins.treesitter-plugins" },
 		{ import = "plugins.lsp" },
+		{ import = "plugins.dap"},
 	},
 	-- check for plugin updates automatically
 	checker = { enabled = true },
-	
+
 	-- keep Neovim's bundled treesitter parsers (vimdoc, lua...) available.
 	-- this is the fix for your "No parser for language vimdoc" error.
 	performance = {

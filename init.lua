@@ -1,5 +1,5 @@
 require("config.opts")
-require("config.remaps")
+require("config.keymaps")
 
 require("config.lazy")
 

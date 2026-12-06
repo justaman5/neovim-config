@@ -5,10 +5,8 @@
 
 return {
 	"folke/noice.nvim",
+	
 	event = "VeryLazy",
-	opts = {
-    -- add any options here
-	},
 	dependencies = {
 		-- if you lazy-load any plugin below, make sure to add proper `module="..."` entries
 		"MunifTanjim/nui.nvim",
@@ -18,13 +16,5 @@ return {
 		"rcarriga/nvim-notify",
    },
 
-	config = function(_, opts)
-		require("noice").setup(opts)
-		-- main command bar background
-		vim.api.nvim_set_hl(0, "NoiceCmdlinePopup", { bg = "#1e1e2e" })
-
-		-- Optional: Match the border and icon backgrounds so there are no transparent gaps
-		vim.api.nvim_set_hl(0, "NoiceCmdlinePopupBorder", { fg = "#89b4fa", bg = "#1e1e2e" })
-		vim.api.nvim_set_hl(0, "NoiceCmdlineIcon", { fg = "#89b4fa", bg = "#1e1e2e" })
-	end,
+	opts = {},
 }

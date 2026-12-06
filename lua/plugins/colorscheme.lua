@@ -2,6 +2,15 @@
 		set colorscheme for neovim, using sayori_dark from the doki-theme package for neovim
 --]]
 
+local NOTIFICATIONS_COLOR_GROUPS = {
+	"SnacksNotifierInfo",
+	"SnacksNotifierWarn",
+	"SnacksNotifierError",
+	"SnacksNotifierDebug",
+	"SnacksNotifierTrace",
+	"NotifyBackground",
+}
+
 return {
 	"folke/tokyonight.nvim",
 
@@ -19,37 +28,34 @@ return {
 			-- line numbers color
 			local line_num_style = { fg = c.fg_dark, bg = c.bg_dark, bold = false }
 
-			hl.LineNr = line_num_style
-			hl.LineNrAbove = line_num_style
-			hl.LineNrBelow = line_num_style
-			hl.SignColumn = { bg = c.bg_dark }
+			hl.LineNr =			line_num_style -- standard line numbers when relative numbers r off
+			hl.LineNrAbove =	line_num_style -- style to relative numbers above
+			hl.LineNrBelow =	line_num_style -- style to relative numbers below
+			hl.SignColumn =	{ bg = c.bg_dark } -- background color of the sign column (holds git diff bars, lsp errors/warns icons and such)
+			hl.CursorLineNr = { fg = "#FFFFFF", bg = c.bg_highlight, bold = true } -- the line where your cursor is currently on right now
+
+			hl.SnacksInputNormal =	{ bg = c.bg_float, fg = c.fg }
+			hl.SnacksInputBorder =	{ bg = c.bg_float, fg = c.border_highlight }
+			hl.SnacksInputTitle =	{ bg = c.bg_float, fg = c.border_highlight }
+
+			hl.NoiceCmdlinePopup =			{ bg = c.bg_float }
+			hl.NoiceCmdlinePopupBorder =	{ bg = c.bg_float, fg = c.border_highlight, }
+			hl.NoiceCmdlineIcon =			{ bg = c.bg_float, fg = c.border_highlight, }
 
 			--symbols match pattern color
 			hl.MatchParen = {
-				fg = c.cyan, -- symbol color
-				bg = c.bg_highlight, -- background color
+				fg = c.fg_dark,			-- symbol color
+				bg = c.bg_dark,		-- background color
 				bold = true,
 			}
 			-- make notifications background not transparent
-			local groups = {
-				"SnacksNotifierInfo",
-				"SnacksNotifierWarn",
-				"SnacksNotifierError",
-				"SnacksNotifierDebug",
-				"SnacksNotifierTrace",
-				"NotifyBackground",
-			}
-			for _, group in ipairs(groups) do
-				hl[group] = { bg = c.bg_float }
-			end
+			for _, group in next, NOTIFICATIONS_COLOR_GROUPS do hl[group] = { bg = c.bg_float } end
 		end,
 	},
 
 	config = function(_, opts)
 		-- runs after the plugin loads: apply the theme here
 		require("tokyonight").setup(opts)
-		vim.cmd.colorscheme("tokyonight-night")
-		--overwrite the line colors
-		vim.api.nvim_set_hl(0, "CursorLineNr", { fg = "#FFFFFF", bg = "#3B3B3B", bold = true })
+		vim.cmd("colorscheme tokyonight-night")
 	end,
 }

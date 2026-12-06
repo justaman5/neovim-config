@@ -14,3 +14,12 @@ vim.opt.tabstop = 3
 vim.opt.softtabstop = 3
 vim.opt.shiftwidth = 3
 vim.opt.expandtab = false
+
+vim.opt.wrap = false -- lines dont wrap, scroll horizontally
+
+vim.opt.signcolumn = "yes" --always reserve space on the right number column for signs
+
+vim.opt.clipboard:append("unnamedplus") -- work with the system's clipboard
+
+vim.opt.splitright = true
+vim.opt.splitbelow = true

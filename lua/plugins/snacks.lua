@@ -30,7 +30,13 @@
 			win -> easily and create and manage floating windows and splits
 			words -> auto-show lsp references and easily navigate between them
 			zen -> enables zen mode to avoid distractions
+
+	TODO: replace the git thing on the dashboard for an obsidian.nvim menu
 --]]
+
+----------------------------------// EXTERNAL \\------------------------------------
+
+local obsidian_configs = require("config.obsidian")
 
 ---------------------------------// SNACKS KEYBINDS \\-------------------------------
 
@@ -42,29 +48,29 @@ local function snacks_toggle_keybinds()
 	Snacks.toggle.indent():map("<leader>ug")
 end
 
-local SNACKS_KEYBINDS = {	
+local SNACKS_KEYBINDS = {
 	{ "<leader>se", function() require("snacks").explorer() end, desc = "Open file explorer"},
 	{ "<leader>sr", function() require("snacks").rename.rename_file() end, desc = "Fast rename current file"},
 	{ "<leader>sd", function() require("snacks").bufdelete() end, desc = "Delete buffer keeping the window open"},
-		
+
 	-- snacks picker
 	{ "<leader>pf", function() require("snacks").picker.files() end, desc = "Find files using [Snacks.picker]"},
 	{ "<leader>pc", function() require("snacks").picker.files({ cwd = vim.fn.stdpath("config") }) end, desc = "Find config file using [Snacks.picker]"},
 	{ "<leader>pg", function() require("snacks").picker.grep() end, desc = "Grep word"},
 	{ "<leader>pw", function() require("snacks").picker.grep_word() end, desc = "Search visual selection or Word", mode = { "n", "x" } },
 	{ "<leader>pk", function() require("snacks").picker.keymaps({ layout = "ivy"}) end, desc = "Search keymaps using [Snacks.picker]"},
-		
+
 	--git stuff 
 	{ "<leader>gbr", function() require("snacks").picker.git_branches({ layout = "select"}) end, desc = "Pick and switch git branches"},
 
 	--terminal stuff
 	{ "<leader>to", function() require("snacks").terminal.open(nil, { cwd = vim.fn.getcwd(), }) end, desc = "Open new terminal in cwd"},
 	{ "<leader>tt", function() require("snacks").terminal.toggle() end, desc = "Toggle new terminal"},
-		
+
 	--other utilities
 	{ "<leader>cs", function() require("snacks").picker.colorschemes({ layout = "ivy"}) end, desc = "Pick Color Schemes"},
 	{ "<leader>ph", function() require("snacks").picker.help() end, desc = "Help pages" },
-	{ "<leader>dh", function() 
+	{ "<leader>dh", function()
 		if vim.bo.modified then
 			Snacks.notifier.notify("**WARNING!**\n - **Unsaved** changes in current buffer", "warn", { style = "compact", title = "Unsaved changes", })
 		end
@@ -77,15 +83,15 @@ local SNACKS_KEYBINDS = {
 
 --------------------------------// EXPLORER \\--------------------------------
 
-local EXPLORER_OPTS = { 
-	enabled = true, 
+local EXPLORER_OPTS = {
+	enabled = true,
 	hidden = true,
 }
 
 ---------------------------------// PICKER \\--------------------------------
 
-local PICKER_OPTS = { 
-	enabled = true, 
+local PICKER_OPTS = {
+	enabled = true,
 	sources = {
 		files = {
 			hidden = true, --show dotfiles
@@ -99,14 +105,12 @@ local PICKER_OPTS = {
 			hidden = true,
 			ignored = true,
 		},
-	}, 
+	},
 }
-
-
 
 ------------------------------// DASHBOARD \\---------------------------------
 
-local DASHBOARD_WELCOME_MESSAGES = {	
+local DASHBOARD_WELCOME_MESSAGES = {
 	"\n\nWelcome back, JustAMan.\n\nReady to pick up where you left off?\n\n",
 	"\n\nAll systems online, JustAMan.\n\nLet's build something cool today.\n\n",
 	"\n\nGood to see you, JustAMan.\n\nWhich bug are we turning into a feature?\n\n",
@@ -127,7 +131,7 @@ local DASHBOARD_WELCOME_MESSAGES = {
 }
 
 --just ignore im doing this here
-math.randomseed(os.time()) 
+math.randomseed(os.time())
 
 local DASHBOARD_OPTS = {
 	preset = {
@@ -137,12 +141,14 @@ local DASHBOARD_OPTS = {
 			{ icon = " ", key = "g", desc = "Find Text", action = ":lua Snacks.dashboard.pick('live_grep')" },
 			{ icon = " ", key = "r", desc = "Recent Files", action = ":lua Snacks.dashboard.pick('oldfiles')" },
 			{ icon = " ", key = "c", desc = "Config", action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})" },
+			{ icon = "󱓩 ", key = "n", desc = "Find Notes", action = function() Snacks.dashboard.pick('files', { hidden = false, cwd = obsidian_configs.VAULTS_PATH, }) end, },
+			{ icon = " ", key = "b", desc = "Search in Notes", action = function() Snacks.picker.grep({ cwd = obsidian_configs.VAULTS_PATH, }) end, },
 			{ icon = " ", key = "s", desc = "Restore Session", section = "session" },
 			{ icon = "󰒲 ", key = "L", desc = "Lazy", action = ":Lazy", enabled = package.loaded.lazy ~= nil },
-			{ icon = "󰏓 ", key = "m", desc = "Mason", action = ":Mason" },
+			{ icon = "󰏓 ", key = "m", desc = "Mason", action = ":Mason", },
 			{ icon = " ", key = "q", desc = "Quit", action = ":qa" },
 		},
-	},	
+	},
 	sections = {
 		{ section = "header" },
 		{
@@ -169,24 +175,17 @@ local DASHBOARD_OPTS = {
 			indent = 3,
 		},
 		{ section = "startup" },
-	},	
+	},
 }
 
-----------------------------// MAIN \\------------------------------
+----------------------------// PLUGIN \\------------------------------
 return {
 	"folke/snacks.nvim",
+
 	priority = 1000,
 	lazy = false,
-  
-	dependencies = {
-		{
-			"nvim-tree/nvim-web-devicons",
-			opts = {
-				default = true,
-			},
-		},
-	},
-  
+	dependencies = { "nvim-tree/nvim-web-devicons", },
+
 	opts = {
 		dashboard = DASHBOARD_OPTS,
 		picker = PICKER_OPTS,
@@ -196,10 +195,10 @@ return {
 		image = { enabled = true },
 		bufdelete = { enabled = true },
 		indent = { enabled = true },
-		input = { enabled = true }, 
-		notifier = { enabled = true }, 
+		input = { enabled = true },
+		notifier = { enabled = true },
 		quickfile = { enabled = true },
-		scope = { enabled = true }, 
+		scope = { enabled = true },
 		scroll = { enabled = true },
 		statuscolumn = { enabled = true },
 		words = { enabled = true },
@@ -210,10 +209,10 @@ return {
 	},
 
 	keys = SNACKS_KEYBINDS,
-			
+
 	config = function(_, opts)
 		require("snacks").setup(opts)
-		
+
 		snacks_toggle_keybinds()
 	end,
 }

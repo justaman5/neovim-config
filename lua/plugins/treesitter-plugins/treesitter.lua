@@ -8,32 +8,37 @@
 		WARN: to uninstall the parsers before deleting the plugin run :TSUninstall all, they live inside the ~/.local/share/nvim/site/[paser/queries]
 
 		TODO: add packages like and also load them from here but from treesitter_plugins
-			* nvim-treesitter-textobjects
-			* srr.nvim
-			* flash.nvim
-			* nvim-treesitter-textsubjects
-			* rainbow-delimeters.nvim
+			* nvim-treesitter-textobjects -- moving lines swapping, and such
+			* srr.nvim -- match pattern searching on files (ctrl + F),
+			* flash.nvim -- for fast movements
+			* nvim-treesitter-textsubjects -- for selecting stuff
+
+		NOTE: srr.nvim only supports some languages listed in the official repo
 --]]
 
+
+---------------------------------// CONFIGURATION \\--------------------------------
+
 local MAX_FILESIZE_FOR_TREESITTER = 250 * 1024 -- 250 KB around 7500+ lines of code (lines * bytes per line / 1024)
-local TREESITTER_PARSERS = { 
-	'c', 
-	'cpp', 
-	'go', 
-	'cmake', 
-	'lua', 
-	'vim', 
-	'vimdoc', 
-	'query', 
-	'markdown', 
-	'markdown_inline' 
+local TREESITTER_PARSERS = {
+	'c',
+	'cpp',
+	'go',
+	'cmake',
+	'lua',
+	'vim',
+	'vimdoc',
+	'query',
+	'markdown',
+	'markdown_inline'
 }
 
+---------------------------------------// PLUGIN \\---------------------------------------
 
 
 return {
 	"nvim-treesitter/nvim-treesitter", -- the tree-sitter CLI must be installed via the system package manager or mason
-	
+
 	branch = "main",
 	lazy = false, -- load at startup, main branch doesnt support lazy loading so yea 
 	build = ":TSUpdate", -- update installed parsers whenever updating the plugin with lazy.nvim
