@@ -34,9 +34,9 @@
 	TODO: replace the git thing on the dashboard for an obsidian.nvim menu
 --]]
 
-----------------------------------// EXTERNAL \\------------------------------------
+---------------------------------// EXTERNAL \\-----------------------------------
 
-local obsidian_configs = require("config.obsidian")
+local obsidian_files_utils = require("tools.obsidian-files")
 
 ---------------------------------// SNACKS KEYBINDS \\-------------------------------
 
@@ -73,6 +73,7 @@ local SNACKS_KEYBINDS = {
 	{ "<leader>dh", function()
 		if vim.bo.modified then
 			Snacks.notifier.notify("**WARNING!**\n - **Unsaved** changes in current buffer", "warn", { style = "compact", title = "Unsaved changes", })
+			return
 		end
 		Snacks.dashboard()
 	end, desc = "Open [Snacks.Dashboard]"},
@@ -141,8 +142,6 @@ local DASHBOARD_OPTS = {
 			{ icon = " ", key = "g", desc = "Find Text", action = ":lua Snacks.dashboard.pick('live_grep')" },
 			{ icon = " ", key = "r", desc = "Recent Files", action = ":lua Snacks.dashboard.pick('oldfiles')" },
 			{ icon = " ", key = "c", desc = "Config", action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})" },
-			{ icon = "󱓩 ", key = "n", desc = "Find Notes", action = function() Snacks.dashboard.pick('files', { hidden = false, cwd = obsidian_configs.VAULTS_PATH, }) end, },
-			{ icon = " ", key = "b", desc = "Search in Notes", action = function() Snacks.picker.grep({ cwd = obsidian_configs.VAULTS_PATH, }) end, },
 			{ icon = " ", key = "s", desc = "Restore Session", section = "session" },
 			{ icon = "󰒲 ", key = "L", desc = "Lazy", action = ":Lazy", enabled = package.loaded.lazy ~= nil },
 			{ icon = "󰏓 ", key = "m", desc = "Mason", action = ":Mason", },
@@ -160,6 +159,7 @@ local DASHBOARD_OPTS = {
 		{ section = "keys", gap = 1, padding = 1 },
 		{ pane = 2, icon = " ", title = "Recent Files", section = "recent_files", indent = 2, padding = 1 },
 		{ pane = 2, icon = " ", title = "Projects", section = "projects", indent = 2, padding = 1 },
+		obsidian_files_utils.snacks_section(),
 		{
 			pane = 2,
 			icon = " ",

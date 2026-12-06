@@ -54,7 +54,7 @@ local function lsp_attach_keybinds(ev)
 	opts.desc = "Show documentation under cursor"
 	vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
 
-	opts.desc = "Force to restart the active LSP"
+	opts.desc = "Force to restart the active LS"
 	vim.keymap.set("n", "<leader>rls", "<cmd>lsp restart<CR>", opts)
 end
 

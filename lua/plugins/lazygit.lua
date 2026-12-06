@@ -16,7 +16,7 @@ return {
 
    lazy = true,
 	dependencies = { "nvim-lua/plenary.nvim", }, -- optional for floating window border decoration
-	
+
    cmd = {
       "LazyGit",
       "LazyGitConfig",

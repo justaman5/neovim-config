@@ -7,7 +7,7 @@ local ObsidianFilesUtils = require("tools.obsidian-files")
 return {
 	"epwalsh/obsidian.nvim",
 
-	version = "*",  -- recommended, use latest release instead of latest commit
+	version = "*",  --use latest release instead of latest commit
 	lazy = true,
 	ft = "markdown",
 	dependencies = {"nvim-lua/plenary.nvim",},
