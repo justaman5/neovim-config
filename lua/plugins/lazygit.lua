@@ -14,17 +14,17 @@ local LAZYGIT_KEYS = {
 return {
 	"kdheepak/lazygit.nvim",
 
-   lazy = true,
+	lazy = true,
 	dependencies = { "nvim-lua/plenary.nvim", }, -- optional for floating window border decoration
 
-   cmd = {
-      "LazyGit",
-      "LazyGitConfig",
-      "LazyGitCurrentFile",
-      "LazyGitFilter",
-      "LazyGitFilterCurrentFile",
-   },
-   -- setting the keybinding for LazyGit with 'keys' is recommended in
-   -- order to load the plugin when the command is run for the first time
-   keys = LAZYGIT_KEYS,
+	cmd = {
+		"LazyGit",
+		"LazyGitConfig",
+		"LazyGitCurrentFile",
+		"LazyGitFilter",
+		"LazyGitFilterCurrentFile",
+	},
+	-- setting the keybinding for LazyGit with 'keys' is recommended in
+	-- order to load the plugin when the command is run for the first time
+	keys = LAZYGIT_KEYS,
 }

@@ -1,3 +1,4 @@
-return {}
-
---return { "echasnovski/mini.move", version = false } -- main branch
+return {
+	"echasnovski/mini.move",
+	version = false -- main branch
+}

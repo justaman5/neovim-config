@@ -7,8 +7,12 @@ local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
 	local out = vim.fn.system({
-    	"git", "clone", "--filter=blob:none", "--branch=stable",
-    	"https://github.com/folke/lazy.nvim.git", lazypath,
+		"git",
+		"clone",
+		"--filter=blob:none",
+		"--branch=stable",
+		"https://github.com/folke/lazy.nvim.git",
+		lazypath,
 	})
 	-- show the real git error instead of failing silently later
 	if vim.v.shell_error ~= 0 then
@@ -16,9 +20,6 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 	end
 end
 vim.opt.rtp:prepend(lazypath)
-
--- leader keys must be set BEFORE lazy loads plugins
--- make sure to setup `mapleader` and `maplocalleader` before
 
 -- setup lazy.nvim
 require("lazy").setup({
@@ -33,7 +34,7 @@ require("lazy").setup({
 	checker = { enabled = true },
 
 	-- keep Neovim's bundled treesitter parsers (vimdoc, lua...) available.
-	-- this is the fix for your "No parser for language vimdoc" error.
+	-- this is the fix for "No parser for language vimdoc" error.
 	performance = {
 		rtp = {
 			paths = { "/usr/lib/x86_64-linux-gnu/nvim" },

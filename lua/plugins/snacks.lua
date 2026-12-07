@@ -49,27 +49,27 @@ local function snacks_toggle_keybinds()
 end
 
 local SNACKS_KEYBINDS = {
-	{ "<leader>se", function() require("snacks").explorer() end, desc = "Open file explorer"},
-	{ "<leader>sr", function() require("snacks").rename.rename_file() end, desc = "Fast rename current file"},
-	{ "<leader>sd", function() require("snacks").bufdelete() end, desc = "Delete buffer keeping the window open"},
+	{ "<leader>se", function() Snacks.explorer() end, desc = "Open file explorer"},
+	{ "<leader>sr", function() Snacks.rename.rename_file() end, desc = "Fast rename current file"},
+	{ "<leader>sd", function() Snacks.bufdelete() end, desc = "Delete buffer keeping the window open"},
 
 	-- snacks picker
-	{ "<leader>pf", function() require("snacks").picker.files() end, desc = "Find files using [Snacks.picker]"},
-	{ "<leader>pc", function() require("snacks").picker.files({ cwd = vim.fn.stdpath("config") }) end, desc = "Find config file using [Snacks.picker]"},
-	{ "<leader>pg", function() require("snacks").picker.grep() end, desc = "Grep word"},
-	{ "<leader>pw", function() require("snacks").picker.grep_word() end, desc = "Search visual selection or Word", mode = { "n", "x" } },
-	{ "<leader>pk", function() require("snacks").picker.keymaps({ layout = "ivy"}) end, desc = "Search keymaps using [Snacks.picker]"},
+	{ "<leader>pf", function() Snacks.picker.files() end, desc = "Find files using [Snacks.picker]"},
+	{ "<leader>pc", function() Snacks.picker.files({ cwd = vim.fn.stdpath("config") }) end, desc = "Find config file using [Snacks.picker]"},
+	{ "<leader>pg", function() Snacks.picker.grep() end, desc = "Grep word"},
+	{ "<leader>pw", function() Snacks.picker.grep_word() end, desc = "Search visual selection or Word", mode = { "n", "x" } },
+	{ "<leader>pk", function() Snacks.picker.keymaps({ layout = "ivy"}) end, desc = "Search keymaps using [Snacks.picker]"},
 
 	--git stuff 
-	{ "<leader>gbr", function() require("snacks").picker.git_branches({ layout = "select"}) end, desc = "Pick and switch git branches"},
+	{ "<leader>gbr", function() Snacks.picker.git_branches({ layout = "select"}) end, desc = "Pick and switch git branches"},
 
 	--terminal stuff
-	{ "<leader>to", function() require("snacks").terminal.open(nil, { cwd = vim.fn.getcwd(), }) end, desc = "Open new terminal in cwd"},
-	{ "<leader>tt", function() require("snacks").terminal.toggle() end, desc = "Toggle new terminal"},
+	{ "<leader>to", function() Snacks.terminal.open(nil, { cwd = vim.fn.getcwd(), }) end, desc = "Open new terminal in cwd"},
+	{ "<leader>tt", function() Snacks.terminal.toggle() end, desc = "Toggle new terminal"},
 
 	--other utilities
-	{ "<leader>cs", function() require("snacks").picker.colorschemes({ layout = "ivy"}) end, desc = "Pick Color Schemes"},
-	{ "<leader>ph", function() require("snacks").picker.help() end, desc = "Help pages" },
+	{ "<leader>cs", function() Snacks.picker.colorschemes({ layout = "ivy"}) end, desc = "Pick Color Schemes"},
+	{ "<leader>ph", function() Snacks.picker.help() end, desc = "Help pages" },
 	{ "<leader>dh", function()
 		if vim.bo.modified then
 			Snacks.notifier.notify("**WARNING!**\n - **Unsaved** changes in current buffer", "warn", { style = "compact", title = "Unsaved changes", })
@@ -165,9 +165,7 @@ local DASHBOARD_OPTS = {
 			icon = " ",
 			title = "Git Status",
 			section = "terminal",
-			enabled = function()
-				return Snacks.git.get_root() ~= nil
-			end,
+			enabled = function() return Snacks.git.get_root() ~= nil end,
 			cmd = "git status --short --branch --renames",
 			height = 5,
 			padding = 1,

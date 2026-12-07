@@ -20,7 +20,7 @@ vim.opt.wrap = false -- lines dont wrap, scroll horizontally
 vim.opt.signcolumn = "yes" --always reserve space on the right number column for signs
 
 --NOTE: make sure a clipboard tool exists. Neovim doesn't talk to the clipboard directly. It calls a helper program
---		  for wayland use wl-clipboard 
+--		for wayland use wl-clipboard 
 vim.opt.clipboard = "unnamedplus" --works with the system's clipboard
 
 vim.opt.splitright = true

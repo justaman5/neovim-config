@@ -22,16 +22,16 @@
 local MAX_FILESIZE_FOR_TREESITTER = 250 * 1024 -- 250 KB around 7500+ lines of code (lines * bytes per line / 1024)
 local TREESITTER_PARSERS = {
 	'c',
-	'cpp',
-	'go',
-	'cmake',
-	'lua',
+	"cpp",
+	"go",
+	"cmake",
+	"lua",
 	"json",
-	'vim',
-	'vimdoc',
-	'query',
-	'markdown',
-	'markdown_inline'
+	"vim",
+	"vimdoc",
+	"query",
+	"markdown",
+	"markdown_inline",
 }
 
 local function validate_activation(args)

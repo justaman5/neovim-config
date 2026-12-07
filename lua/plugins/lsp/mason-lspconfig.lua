@@ -6,7 +6,7 @@
 ------------------------------------------// VARIABLES \\------------------------------------
 
 -- private "layer" for our extmarks, so clearing it never touches other plugins
-local INACTIVE_NS = vim.api.nvim_create_namespace("clangd_inactive")
+local inactive_ns = vim.api.nvim_create_namespace("clangd_inactive")
 
 -------------------------------------// UTILITY FUNCS \\-----------------------------------
 
@@ -15,11 +15,11 @@ local function paint_inactive_regions(_, result)
 	local buf = vim.uri_to_bufnr(result.textDocument.uri) -- transform the uri file path to the buffer open
 	if not vim.api.nvim_buf_is_loaded(buf) then return end -- if the buffer is not loaded fuck you
 
-	vim.api.nvim_buf_clear_namespace(buf, INACTIVE_NS, 0, -1) -- remove old paint
+	vim.api.nvim_buf_clear_namespace(buf, inactive_ns, 0, -1) -- remove old paint
 
 	for _, r in next, result.regions do -- loop over every disabled block/region
 		-- add a special mark (extmark) on that region, we can paint it so this is where we set the color
-		vim.api.nvim_buf_set_extmark(buf, INACTIVE_NS, r.start.line, 0, {
+		vim.api.nvim_buf_set_extmark(buf, inactive_ns, r.start.line, 0, {
 			end_row = r["end"].line,
 			end_col = r["end"].character,
 			hl_group = "ClangdInactiveRegions",	-- defined in the colorscheme file
