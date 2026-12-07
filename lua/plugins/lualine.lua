@@ -10,8 +10,8 @@ return {
 		theme = "ayu_dark",
 		options = {
 			disabled_filetypes = {
-				statusline =	{ "snacks_dashboard" }, -- remainder that this doesnt work
-				winbar =			{ "snacks_dashboard" },
+				statusline =	{ "snacks_dashboard", "dashboard", }, -- remainder that this doesnt work
+				winbar =		{ "snacks_dashboard", "dashboard", },
 			},
 		},
 	},

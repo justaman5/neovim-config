@@ -2,6 +2,24 @@
 		blink.cmp = package that helps with autocomplete with support for langauge servers
 --]]
 
+------------------------------------------// CONFIGURATION \\--------------------------------------------
+
+-- lsp for lsp completion, path for path directory completion, snippets for short trigger that trigger actions, buffer for words on the active buffer
+local DEFAULTS_PROVIDERS = { "lsp", "path", "snippets", "buffer"}
+
+local PROVIDERS_PER_FILETYPE = {
+	lua = { inherit_defaults = true, "lazydev" },	-- adds default + only enable for lua files
+	markdown = { "lsp", "path", "snippets" },			-- no buffer words in markdown files
+}
+
+local PROVIDERS_CONFIGS = {
+	lazydev = { name = "LazyDev", module = "lazydev.integrations.blink", score_offset = 100 }, -- priorize more lazydev recomendations
+	lsp = { score_offset = 50 },
+	snippets = { score_offset = 25, search_paths = { vim.fn.stdpath("config") .. "/snippets" }, },
+	path = { score_offset = 15 },
+	buffer = { score_offset = -10 },
+}
+
 return {
 	"saghen/blink.cmp",
 	dependencies = {
@@ -14,22 +32,12 @@ return {
 	---@type blink.cmp.Config
 	opts = {
 		keymap = { preset = "default" },
-		completion = { documentation = { auto_show = true, auto_show_delay_ms = 200, } },
+		completion = { documentation = { auto_show = true, auto_show_delay_ms = 100, } },
 
 		sources = {
-			-- lsp for lsp completion, path for path directory completion, snippets for short trigger that trigger actions, buffer for words on the active buffer
-			default = { "lsp", "path", "snippets", "buffer" },
-			per_filetype = {
-				lua = { inherit_defaults = true, "lazydev" },	-- adds default + only enable for lua files
-				markdown = { "lsp", "path", "snippets" },				-- no buffer words in markdown files
-			},
-			providers = {
-				lazydev = { name = "LazyDev", module = "lazydev.integrations.blink", score_offset = 100 }, -- priorize more lazydev recomendations
-				lsp = { score_offset = 50 },
-				snippets = { score_offset = 25, search_paths = { vim.fn.stdpath("config") .. "/snippets" }, },
-				path = { score_offset = 15 },
-				buffer = { score_offset = -10 },
-			},
+			default = DEFAULTS_PROVIDERS,
+			per_filetype = PROVIDERS_PER_FILETYPE,
+			providers = PROVIDERS_CONFIGS,
 		},
 
 		fuzzy = { implementation = "rust" }, -- fuzzy matcher rust implementation

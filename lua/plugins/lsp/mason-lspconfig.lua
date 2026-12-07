@@ -1,55 +1,115 @@
 --[[
 		mason-lspconfig: works like a translator for packages for mason, installs the packages and updates them
 --]]
---
+
+
+------------------------------------------// VARIABLES \\------------------------------------
+
+-- private "layer" for our extmarks, so clearing it never touches other plugins
+local INACTIVE_NS = vim.api.nvim_create_namespace("clangd_inactive")
+
+-------------------------------------// UTILITY FUNCS \\-----------------------------------
+
+-- clangd sends the list of disabled ranges (#if 0, undefined #ifdef...), we paint them
+local function paint_inactive_regions(_, result)
+	local buf = vim.uri_to_bufnr(result.textDocument.uri) -- transform the uri file path to the buffer open
+	if not vim.api.nvim_buf_is_loaded(buf) then return end -- if the buffer is not loaded fuck you
+
+	vim.api.nvim_buf_clear_namespace(buf, INACTIVE_NS, 0, -1) -- remove old paint
+
+	for _, r in next, result.regions do -- loop over every disabled block/region
+		-- add a special mark (extmark) on that region, we can paint it so this is where we set the color
+		vim.api.nvim_buf_set_extmark(buf, INACTIVE_NS, r.start.line, 0, {
+			end_row = r["end"].line,
+			end_col = r["end"].character,
+			hl_group = "ClangdInactiveRegions",	-- defined in the colorscheme file
+			hl_eol = true,					-- paint past the end of the line too
+			priority = 200,					-- above treesitter (100) and semantic tokens (125)
+		})
+	end
+end
 
 --------------------------------------------// CONFIGS \\---------------------------------------
+
 local LSP_ENSURE_INSTALLED = {
-	"lua_ls", -- lua
-	--"rust_analyzer", rust
-	--"gopls",  -- go, needs go installed in your system
-	"clangd",  -- C and C++
-	--"neocmake", -- cmake
-	--"autotools_ls" -- Make, very lightweight and its a python package so needs python installed
+	"lua_ls",				-- lua
+	--"rust_analyzer",		--rust
+	--"gopls",				-- go, needs go installed in your system
+	"clangd",				-- C and C++
+	--"neocmake",			-- cmake
+	--"autotools_ls"		-- Make, very lightweight and its a python package so needs python installed
+}
+local SERVER_CONFIGS = {
+	---------------------------------------------// lua_ls
+	lua_ls = {
+		settings = {
+			Lua = {
+				workspace = { checkThirdParty = false }, -- stops it scanning/asking about 3rd-party libs
+				telemetry = { enable = false },
+				completion = { callSnippet = "Replace" },
+			},
+		},
+	},
+	---------------------------------------------// clangd
+	clangd = {
+		cmd = {
+			"clangd",
+			"--background-index",
+			"--clang-tidy",
+		},
+		root_markers = {
+			'compile_commands.json',
+			'compile_flags.txt',
+			'configure.ac',
+			'Makefile',
+			'meson.build',
+			'.git'
+		},
+
+		-- tell clangd we understand inactive regions, override blink.cmp capabilities just for clangd
+		capabilities = {
+			textDocument = { inactiveRegionsCapabilities = { inactiveRegions = true } },
+		},
+
+		handlers = {
+			-- clangd sends the list of disabled ranges, we paint them
+			["textDocument/inactiveRegions"] = paint_inactive_regions,
+		},
+	}
 }
 
-local LSP_CONFIG_HANDLERS = {
-	------------------------------ lua_ls
-	["lua_ls"] = function()
-		vim.lsp.config("lua_ls", {
-			settings = {
-				Lua = {
-					workspace = { checkThirdParty = false }, -- stops it scanning/asking about 3rd-party libs
-					telemetry = { enable = false },
-					completion = { callSnippet = "Replace" },
-				},
-			},
-		})
-	end,
+-------------------------------------------// HELPERS \\----------------------------------------
 
-	["clangd"] = function()
-		vim.lsp.config("clangd", {
-			cmd = {
-				"clangd",
-				"--background-index",
-				"--clang-tidy",
-			},
-			root_markers = {
-				'compile_commands.json',
-				'compile_flags.txt',
-				'configure.ac',
-				'Makefile',
-				'meson.build',
-				'.git'
-			}
-		})
-	end,
-}
+local function setup_diagnostics()
+	vim.diagnostic.config({
+		-- inline text at the end of the line with the diagnostic message
+		virtual_text = {
+			prefix = "󰀨 ",
+			spacing = 2,
+		},
 
--------------------------------------------// HELPER FUNCTIONS \\----------------------------------------
+		signs = {
+			text = {
+				[vim.diagnostic.severity.ERROR] = " ",
+				[vim.diagnostic.severity.WARN] = " ",
+				[vim.diagnostic.severity.INFO] = " ",
+				[vim.diagnostic.severity.HINT] = " ",
+			},
+		},
+
+		underline = true,
+		update_in_insert = false,
+		severity_sort = true,
+	})
+end
+
+local function setup_servers()
+	-- server specific settings, they get merged on top of the "*" ones
+	for name, config in next, SERVER_CONFIGS do vim.lsp.config(name, config) end
+end
 
 -- callback that sets keybinds for lsp only when lsp is enabled for that file
-local function lsp_attach_keybinds(ev)
+local function on_lsp_attach(ev)
 	local opts = { buffer = ev.buf }
 	local client = vim.lsp.get_client_by_id(ev.data.client_id)
 
@@ -96,40 +156,14 @@ return {
 	},
 
 	config = function()
-		-- show inline virtual text displaying the diagnostic on that line
-		vim.diagnostic.config({
-			virtual_text = {
-				prefix = "󰀨 ",
-				spacing = 2,
-			},
-
-			signs = {
-				text = {
-					[vim.diagnostic.severity.ERROR] = " ",
-					[vim.diagnostic.severity.WARN] = " ",
-					[vim.diagnostic.severity.INFO] = " ",
-					[vim.diagnostic.severity.HINT] = " ",
-				},
-			},
-
-			--signs = true,
-			underline = true,
-			update_in_insert = false,
-			severity_sort = true,
-		})
-
-		-- call a config func for each lsp before initializing them
-		for _, name in next, LSP_ENSURE_INSTALLED do LSP_CONFIG_HANDLERS[name]() end
+		setup_diagnostics()
+		setup_servers() -- must run BEFORE mason-lspconfig enables the servers
 
 		require("mason-lspconfig").setup({
 			ensure_installed = LSP_ENSURE_INSTALLED,
 			automatic_enable = true, -- calls vim.lsp.enable() for each installed server
 		})
 
-		-- Keymaps only active in buffers with an LSP attached
-		vim.api.nvim_create_autocmd("LspAttach", {
-			callback = lsp_attach_keybinds
-		})
+		vim.api.nvim_create_autocmd("LspAttach", { callback = on_lsp_attach })
 	end,
-
 }
