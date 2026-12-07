@@ -15,7 +15,7 @@ local PROVIDERS_PER_FILETYPE = {
 local PROVIDERS_CONFIGS = {
 	lazydev = { name = "LazyDev", module = "lazydev.integrations.blink", score_offset = 100 }, -- priorize more lazydev recomendations
 	lsp = { score_offset = 50 },
-	snippets = { score_offset = 25, search_paths = { vim.fn.stdpath("config") .. "/snippets" }, },
+	snippets = { score_offset = 25 },
 	path = { score_offset = 15 },
 	buffer = { score_offset = -10 },
 }
@@ -24,7 +24,7 @@ return {
 	"saghen/blink.cmp",
 	dependencies = {
 		"saghen/blink.lib",
-		"rafamadriz/friendly-snippets",
+		--"rafamadriz/friendly-snippets", -- predefined snippets for many languages
 	},
 	version = '1.*',
 

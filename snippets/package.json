@@ -1,0 +1,16 @@
+{
+	"name": "personal-snippets",
+	"contributes": {
+		"snippets": [
+			{ "language": "go", "path": "./go.json" },
+			{ "language": "rust", "path": "./rust.json" },
+			{ "language": "lua", "path": "./lua.json" },
+
+			{ "language": "cpp", "path": "./cpp.json" },
+			{ "language": "c", "path": "./c.json" },
+			{ "language": "cmake", "path": "./cmake.json" },
+
+			{ "language": "all", "path": "./all.json" }
+		]
+	}
+}

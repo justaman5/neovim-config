@@ -1,0 +1,60 @@
+{
+	"Main function": {
+		"prefix": "main",
+		"body": [
+			"int main(void)",
+			"{",
+				"\t$0",
+				"\treturn 0;",
+			"}"
+		],
+		"description": "Basic main with stdio"
+	},
+	"Main with args": {
+		"prefix": "mainargs",
+		"body": [
+			"int main(int argc, char* argv[])",
+			"{",
+				"\t$0",
+				"\treturn 0;",
+			"}"
+		],
+		"description": "Main with command-line arguments"
+	},
+    "Printf": {
+		"prefix": "pf",
+		"body": "printf(\"${1:%d}\\n\", ${2:value});",
+		"description": "printf with newline"
+	},
+	"Header guard": {
+		"prefix": "guard",
+		"body": [
+			"#ifndef ${1:HEADER_H}",
+			"#define ${1:HEADER_H}",
+			"",
+			"$0",
+			"",
+			"#endif /* ${1:HEADER_H} */"
+		],
+		"description": "Include guard"
+	},
+	"Typedef struct": {
+		"prefix": "tstruct",
+		"body": [
+			"typedef struct {",
+			"\t$0",
+			"} ${1:Name};"
+		],
+		"description": "Typedef'd anonymous struct"
+	},
+	"Typedef enum": {
+	"prefix": "tenum",
+		"body": [
+			"typedef enum {",
+			"\t${2:VALUE_A},",
+			"\t${3:VALUE_B},",
+			"} ${1:Name};"
+		],
+		"description": "Typedef'd enum"
+	}
+}
