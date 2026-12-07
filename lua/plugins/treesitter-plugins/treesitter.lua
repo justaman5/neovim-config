@@ -26,6 +26,7 @@ local TREESITTER_PARSERS = {
 	'go',
 	'cmake',
 	'lua',
+	"json",
 	'vim',
 	'vimdoc',
 	'query',

@@ -43,6 +43,9 @@ return {
 			hl.NoiceCmdlinePopupBorder =	{ bg = c.bg_float, fg = c.border_highlight, }
 			hl.NoiceCmdlineIcon =			{ bg = c.bg_float, fg = c.border_highlight, }
 
+			hl.LazyGitBorder =				{ bg = c.bg_float, fg = c.border_highlight, }
+			hl.LazyGitFloat =					{ bg = c.bg_float, fg = c.fg, }
+
 			--symbols match pattern color
 			hl.MatchParen = {
 				fg = c.fg_dark,			-- symbol color

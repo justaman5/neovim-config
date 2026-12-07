@@ -8,7 +8,7 @@ local LSP_ENSURE_INSTALLED = {
 	"lua_ls", -- lua
 	--"rust_analyzer", rust
 	--"gopls",  -- go, needs go installed in your system
-	--"clangd",  -- C and C++
+	"clangd",  -- C and C++
 	--"neocmake", -- cmake
 	--"autotools_ls" -- Make, very lightweight and its a python package so needs python installed
 }
@@ -24,6 +24,24 @@ local LSP_CONFIG_HANDLERS = {
 					completion = { callSnippet = "Replace" },
 				},
 			},
+		})
+	end,
+
+	["clangd"] = function()
+		vim.lsp.config("clangd", {
+			cmd = {
+				"clangd",
+				"--background-index",
+				"--clang-tidy",
+			},
+			root_markers = {
+				'compile_commands.json',
+				'compile_flags.txt',
+				'configure.ac',
+				'Makefile',
+				'meson.build',
+				'.git'
+			}
 		})
 	end,
 }
