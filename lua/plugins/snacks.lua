@@ -41,36 +41,34 @@ local obsidian_files_utils = require("tools.obsidian-files")
 ---------------------------------// SNACKS KEYBINDS \\-------------------------------
 
 local function snacks_toggle_keybinds()
-	Snacks.toggle.option("relativenumber", { name = "Relative number" }):map("<leader>uL")
+	Snacks.toggle.option("relativenumber", { name = "Relative number" }):map("<leader>ur")
 	Snacks.toggle.line_number():map("<leader>ul")
 
-	Snacks.toggle.dim():map("<leader>uD")
-	Snacks.toggle.indent():map("<leader>ug")
+	Snacks.toggle.dim():map("<leader>ud")
+	Snacks.toggle.indent():map("<leader>ui")
 end
 
 local SNACKS_KEYBINDS = {
-	{ "<leader>se", function() Snacks.explorer() end, desc = "Open file explorer"},
-	{ "<leader>sr", function() Snacks.rename.rename_file() end, desc = "Fast rename current file"},
-	{ "<leader>sd", function() Snacks.bufdelete() end, desc = "Delete buffer keeping the window open"},
+	{ "<leader>ee", function() Snacks.explorer() end, desc = "Open file explorer"},
+	{ "<leader>er", function() Snacks.rename.rename_file() end, desc = "Fast rename current file"},
+	{ "<leader>bd", function() Snacks.bufdelete() end, desc = "Delete buffer keeping the window open"},
 
 	-- snacks picker
-	{ "<leader>pf", function() Snacks.picker.files() end, desc = "Find files using [Snacks.picker]"},
-	{ "<leader>pc", function() Snacks.picker.files({ cwd = vim.fn.stdpath("config") }) end, desc = "Find config file using [Snacks.picker]"},
-	{ "<leader>pg", function() Snacks.picker.grep() end, desc = "Grep word"},
-	{ "<leader>pw", function() Snacks.picker.grep_word() end, desc = "Search visual selection or Word", mode = { "n", "x" } },
-	{ "<leader>pk", function() Snacks.picker.keymaps({ layout = "ivy"}) end, desc = "Search keymaps using [Snacks.picker]"},
-
-	--git stuff 
-	{ "<leader>gbr", function() Snacks.picker.git_branches({ layout = "select"}) end, desc = "Pick and switch git branches"},
+	{ "<leader>ff", function() Snacks.picker.files() end, desc = "Find files using [Snacks.picker]"},
+	{ "<leader>fc", function() Snacks.picker.files({ cwd = vim.fn.stdpath("config") }) end, desc = "Find config file using [Snacks.picker]"},
+	{ "<leader>fg", function() Snacks.picker.grep() end, desc = "Grep word"},
+	{ "<leader>fw", function() Snacks.picker.grep_word() end, desc = "Search visual selection or Word", mode = { "n", "x" } },
+	{ "<leader>fk", function() Snacks.picker.keymaps({ layout = "ivy"}) end, desc = "Search keymaps using [Snacks.picker]"},
+	{ "<leader>ft", function() Snacks.picker.colorschemes({ layout = "ivy"}) end, desc = "Pick Color Schemes"},
+	{ "<leader>fh", function() Snacks.picker.help() end, desc = "Help pages" },
+	{ "<leader>gb", function() Snacks.picker.git_branches({ layout = "select"}) end, desc = "Pick and switch git branches"},
 
 	--terminal stuff
-	{ "<leader>to", function() Snacks.terminal.open(nil, { cwd = vim.fn.getcwd(), }) end, desc = "Open new terminal in cwd"},
+	{ "<leader>tn", function() Snacks.terminal.open(nil, { cwd = vim.fn.getcwd(), }) end, desc = "Open new terminal in cwd"},
 	{ "<leader>tt", function() Snacks.terminal.toggle() end, desc = "Toggle new terminal"},
 
 	--other utilities
-	{ "<leader>cs", function() Snacks.picker.colorschemes({ layout = "ivy"}) end, desc = "Pick Color Schemes"},
-	{ "<leader>ph", function() Snacks.picker.help() end, desc = "Help pages" },
-	{ "<leader>dh", function()
+	{ "<leader>bh", function()
 		if vim.bo.modified then
 			Snacks.notifier.notify("**WARNING!**\n - **Unsaved** changes in current buffer", "warn", { style = "compact", title = "Unsaved changes", })
 			return

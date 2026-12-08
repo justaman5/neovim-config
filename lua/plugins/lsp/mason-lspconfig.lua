@@ -133,16 +133,16 @@ local function on_lsp_attach(ev)
 	vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
 
 	opts.desc = "Force to restart the active LSP"
-	vim.keymap.set("n", "<leader>lsr", "<cmd>lsp restart<CR>", opts)
+	vim.keymap.set("n", "<leader>cR", "<cmd>lsp restart<CR>", opts)
 
 	opts.desc = "Rename symbol LSP"
-	vim.keymap.set("n", "<leader>rs", vim.lsp.buf.rename, opts)
+	vim.keymap.set("n", "<leader>cr", vim.lsp.buf.rename, opts)
 
 	opts.desc = "See available code actions"
 	vim.keymap.set({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, opts)
 
 	opts.desc = "Show line diagnostics"
-	vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float, opts)
+	vim.keymap.set("n", "<leader>cd", vim.diagnostic.open_float, opts)
 end
 
 -----------------------------------------// PLUGINS \\------------------------------------------

@@ -1,22 +1,26 @@
---local keymap = vim.keymap
---local opts = { noremap = true, silent = true }
+local keymap = vim.keymap
 
 -- move between windows
---map("n", "<C-h>", "<C-w>h", opts)
---map("n", "<C-j>", "<C-w>j", opts)
---map("n", "<C-k>", "<C-w>k", opts)
---map("n", "<C-l>", "<C-w>l", opts)
+keymap.set("n", "<C-h>", "<C-w>h")
+keymap.set("n", "<C-j>", "<C-w>j")
+keymap.set("n", "<C-k>", "<C-w>k")
+keymap.set("n", "<C-l>", "<C-w>l")
 
--- resize windows
---map("n", "<A-h>", "<cmd>vertical resize -10<cr>", opts)
---map("n", "<A-l>", "<cmd>vertical resize +10<cr>", opts)
---map("n", "<A-j>", "<cmd>resize -10<cr>", opts)
---map("n", "<A-k>", "<cmd>resize +10<cr>", opts)
+keymap.set("n", "<C-u>", "<C-u>zz") -- same as below but up
+keymap.set("n", "<C-d>", "<C-d>zz") -- combine ctrl + d to move the cursor down half the page size and keeping the cursor centered
+
+-- window management
+keymap.set("n", "<leader>wv", "<C-w>v", { desc = "Split window vertically" })
+keymap.set("n", "<leader>wh", "<C-w>s", { desc = "Split window horizontally" })
+keymap.set("n", "<leader>we", "<C-w>=", { desc = "Make splits equal size" })
+keymap.set("n", "<leader>wx", "<cmd>close<CR>", { desc = "Close current split" })
+
+keymap.set("n", "<C-Up>", ":resize +2<CR>", { desc = "Increase window height" })
+keymap.set("n", "<C-Down>", ":resize -2<CR>", { desc = "Derease window height" })
+keymap.set("n", "<C-Left>", ":vertical resize -4<CR>", { desc = "Narrower window" })
+keymap.set("n", "<C-Right>", ":vertical resize +4<CR>", { desc = "Wider window" })
 
 -- tab management
---keymap.set("n", "<Tab>", "<cmd>BufferLineCycleNext<CR>", { desc = "Go to next buffer" })
---keymap.set("n", "<S-Tab>", "<cmd>BufferLineCyclePrev<CR>", { desc = "Go to previous buffer" })
---keymap.set("n", "<leader>x", "<cmd>bdelete<CR>", { desc = "Close current buffer" })
---keymap.set("n", "<leader>n", "<cmd>tabnew<CR>", { desc = "New tab" })
---keymap.set("v", "J", ":m '>+1<CR>gv=gv")
---keymap.set("v", "K", ":m '<-2<CR>gv=gv")
+keymap.set("n", "<Tab>", "<cmd>BufferLineCycleNext<CR>", { desc = "Go to next buffer" })
+keymap.set("n", "<S-Tab>", "<cmd>BufferLineCyclePrev<CR>", { desc = "Go to previous buffer" })
+keymap.set("n", "<leader>bx", "<cmd>bdelete<CR>", { desc = "Close current buffer" })
