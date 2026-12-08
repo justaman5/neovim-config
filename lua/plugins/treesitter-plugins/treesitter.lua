@@ -24,6 +24,7 @@ local TREESITTER_PARSERS = {
 	'c',
 	"cpp",
 	"go",
+	"rust",
 	"cmake",
 	"lua",
 	"json",
