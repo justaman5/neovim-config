@@ -23,4 +23,8 @@ keymap.set("n", "<C-Right>", ":vertical resize +4<CR>", { desc = "Wider window" 
 -- tab management
 keymap.set("n", "<Tab>", "<cmd>BufferLineCycleNext<CR>", { desc = "Go to next buffer" })
 keymap.set("n", "<S-Tab>", "<cmd>BufferLineCyclePrev<CR>", { desc = "Go to previous buffer" })
+
+keymap.set("n", "<leader>br", "<cmd>BufferLineMoveNext<cr>", { desc = "Move the tab buffer to the right.", })
+keymap.set("n", "<leader>bl", "<cmd>BufferLineMovePrev<cr>", { desc = "Move the tab buffer to the left."})
+
 keymap.set("n", "<leader>bx", "<cmd>bdelete<CR>", { desc = "Close current buffer" })

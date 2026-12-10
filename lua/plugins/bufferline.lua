@@ -22,6 +22,9 @@ return {
 		local err_fg   = colorscheme_utils.hl_hex("DiagnosticError", "fg")    or	"#f38ba8" -- error icon color
 		local warn_fg  = colorscheme_utils.hl_hex("DiagnosticWarn", "fg")     or	"#f9e2af" -- warning icon color
 
+		vim.keymap.set("n", "<leader>br", "<cmd>BufferLineMoveNext<cr>", { desc = "Move the tab buffer to the right.", })
+		vim.keymap.set("n", "<leader>bl", "<cmd>BufferLineMovePrev<cr>", { desc = "Move the tab buffer to the left."})
+
 		return {
 			options = {
 				indicator = { style = 'none' }, -- the accent color already marks the active tab
@@ -42,6 +45,10 @@ return {
 					end
 					return table.concat(parts, " ")
 				end,
+
+				offsets = {
+					{ filetype = "snacks_layout_box", text = "Explorer", separator = true },
+				},
 			},
 
 			highlights = {
