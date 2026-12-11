@@ -18,6 +18,7 @@ My configuration and plugins for neovim using lazy.nvim package manager.
 * bufferline.nvim
 * grapple.nvim
 * snipe.nvim
+* yanky.nvim
 * mini-move.nvim
 * mini-comment.nvim
 * colorizer.nvim
@@ -54,7 +55,6 @@ My configuration and plugins for neovim using lazy.nvim package manager.
 * dap.nvim
 	* dap-ui.nvim
 	* dap-virtual-text.nvim
-* yanky.nvim
 * lazygit.nvim (INSTALLED BUT LEFT TO LEARN PROPERLY)
 * treesitter.lua
     * flash.nvim
