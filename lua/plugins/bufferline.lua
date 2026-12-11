@@ -6,6 +6,23 @@
 
 local colorscheme_utils = require("tools.colorscheme")
 
+-----------------------------// HELPER FUNCTIONS \\-----------------------------
+
+local function diagnostics_indicators(_, _, diagnostics_dict, _)
+	local icons = { error = " ", warning = " ", hint = " " }
+	local parts = {}
+	if diagnostics_dict.error then
+		table.insert(parts, icons.error .. diagnostics_dict.error)
+	end
+	if diagnostics_dict.warning then
+		table.insert(parts, icons.warning .. diagnostics_dict.warning)
+	end
+	if diagnostics_dict.hint then
+		table.insert(parts, icons.hint .. diagnostics_dict.hint)
+	end
+	return table.concat(parts, " ")
+end
+
 --------------------------------// PLUGIN \\------------------------------------
 
 return {
@@ -22,29 +39,13 @@ return {
 		local err_fg   = colorscheme_utils.hl_hex("DiagnosticError", "fg")    or	"#f38ba8" -- error icon color
 		local warn_fg  = colorscheme_utils.hl_hex("DiagnosticWarn", "fg")     or	"#f9e2af" -- warning icon color
 
-		vim.keymap.set("n", "<leader>br", "<cmd>BufferLineMoveNext<cr>", { desc = "Move the tab buffer to the right.", })
-		vim.keymap.set("n", "<leader>bl", "<cmd>BufferLineMovePrev<cr>", { desc = "Move the tab buffer to the left."})
-
 		return {
 			options = {
 				indicator = { style = 'none' }, -- the accent color already marks the active tab
 				always_show_bufferline = true,
 				separator_style = "slant", -- slant for triangular, slope for tilted borders, 
 				diagnostics = "nvim_lsp",
-				diagnostics_indicator = function(_, _, diagnostics_dict, _)
-					local icons = { error = " ", warning = " ", hint = " " }
-					local parts = {}
-					if diagnostics_dict.error then
-						table.insert(parts, icons.error .. diagnostics_dict.error)
-					end
-					if diagnostics_dict.warning then
-						table.insert(parts, icons.warning .. diagnostics_dict.warning)
-					end
-					if diagnostics_dict.hint then
-						table.insert(parts, icons.hint .. diagnostics_dict.hint)
-					end
-					return table.concat(parts, " ")
-				end,
+				diagnostics_indicator = diagnostics_indicators,
 
 				offsets = {
 					{ filetype = "snacks_layout_box", text = "Explorer", separator = true },
