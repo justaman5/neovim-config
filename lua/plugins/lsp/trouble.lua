@@ -1,21 +1,21 @@
-return {}
-
 --[[
+		trouble.nvim = simple plugin for easier lsp diagnostics management.
+--]]
 
 return {
 	"folke/trouble.nvim",
+
 	opts = {}, -- for default options, refer to the configuration section for custom setup.
 	cmd = "Trouble",
 
-	--[[
 	keys = {
 		{
-			"<leader>xx",
+			"<leader>ct",
 			"<cmd>Trouble diagnostics toggle<cr>",
 			desc = "Diagnostics (Trouble)",
 		},
 		{
-			"<leader>xX",
+			"<leader>cT",
 			"<cmd>Trouble diagnostics toggle filter.buf=0<cr>",
 			desc = "Buffer Diagnostics (Trouble)",
 		},
@@ -30,16 +30,14 @@ return {
 			desc = "LSP Definitions / references / ... (Trouble)",
 		},
 		{
-			"<leader>xL",
+			"<leader>cL",
 			"<cmd>Trouble loclist toggle<cr>",
 			desc = "Location List (Trouble)",
 		},
 		{
-			"<leader>xQ",
+			"<leader>cQ",
 			"<cmd>Trouble qflist toggle<cr>",
 			desc = "Quickfix List (Trouble)",
 		},
 	},
 }
-
---]]

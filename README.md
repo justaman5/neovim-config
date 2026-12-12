@@ -1,6 +1,11 @@
 # neovim-config
 My configuration and plugins for neovim using lazy.nvim package manager.
 
+## requirements
+* must have any nerd font installed (mine is FiraCode nerd font)
+* for some plugins (like snacks.image) you must be running neovim inside a terminal that supports the kitty image protocol (mine is ghostty)
+* must have, git, lazygit, obsidian (configure the vaults path in lua/config/obsidian.lua) and any clipboard manager like wl-clipboard
+* must have a modern version of neovim (i didnt check but around 0.10+ or 0.11+)
 
 ## list of active plugins
 * external
@@ -12,6 +17,7 @@ My configuration and plugins for neovim using lazy.nvim package manager.
 	* mason-lpsconfig.nvim
 	* nvim-lpsconfig
 	* nvim-ufo.nvim
+    * trouble.nvim
 * treesitter.nvim
     * treesitter-context
     * render-markdown.lua
@@ -50,8 +56,6 @@ My configuration and plugins for neovim using lazy.nvim package manager.
     * dim
 
 ## to install / left to configure and learn
-* lsp
-	* trouble.nvim
 * dap.nvim
 	* dap-ui.nvim
 	* dap-virtual-text.nvim
@@ -132,15 +136,20 @@ My configuration and plugins for neovim using lazy.nvim package manager.
 
 ### c - Code (LSP, only when available)
 
-| shortcut  | action                      |
-| --------- | --------------------------- |
-| gd        | go to definition            |
-| gD        | go to declaration           |
-| K         | documentation under cursor  |
-| space c a | code **a**ctions            |
-| space c r | **r**ename symbol           |
-| space c d | line **d**iagnostics        |
-| space c R | restart the language server |
+| shortcut  | action                                               |
+| --------- | ---------------------------------------------------- |
+| gd        | go to definition                                     |
+| gD        | go to declaration                                    |
+| K         | documentation under cursor                           |
+| space c a | code **a**ctions                                     |
+| space c r | **r**ename symbol                                    |
+| space c d | line **d**iagnostics                                 |
+| space c R | restart the language server                          |
+| space c t | Toggle diagnostics menu (Trouble)                    |
+| space c T | Toggle diagnostics menu for current buffer (Trouble) |
+| space c s | Trouble symbols toggle                               |
+| space c L | Location list (Trouble)                              |
+| space c Q | Trouble qlist toggle                                 |
 
 ### g - Git (lazygit)
 

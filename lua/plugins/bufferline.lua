@@ -49,6 +49,7 @@ return {
 
 				offsets = {
 					{ filetype = "snacks_layout_box", text = "Explorer", separator = true },
+					{ filetype = "trouble", text = "Sidebar", separator = true },
 				},
 			},
 
