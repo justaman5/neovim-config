@@ -28,3 +28,11 @@ keymap.set("n", "<leader>br", "<cmd>BufferLineMoveNext<cr>", { desc = "Move the 
 keymap.set("n", "<leader>bl", "<cmd>BufferLineMovePrev<cr>", { desc = "Move the tab buffer to the left."})
 
 keymap.set("n", "<leader>bx", "<cmd>bdelete<CR>", { desc = "Close current buffer" })
+
+-- Duplicate current line down / up in Normal mode
+vim.keymap.set("n", "<A-S-Down>", ":t.<CR>", { desc = "Copy line down" })
+vim.keymap.set("n", "<A-S-Up>", ":t-1<CR>", { desc = "Copy line up" })
+
+-- Duplicate selected lines down / up in Visual mode
+vim.keymap.set("v", "<A-S-Down>", ":t'><CR>gv", { desc = "Copy selection down" })
+vim.keymap.set("v", "<A-S-Up>", ":t'<-1<CR>gv", { desc = "Copy selection up" })
