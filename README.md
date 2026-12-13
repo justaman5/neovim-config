@@ -1,7 +1,7 @@
 # neovim-config
 My configuration and plugins for neovim using lazy.nvim as my plugins manager.
 
-## requirements
+## Requirements
 * must have any nerd font installed (mine is FiraCode nerd font)
 * for some plugins (like snacks.image) you must be running neovim inside a terminal that supports the kitty image protocol (mine is ghostty)
 * must have the following packages in your `PATH`:
@@ -13,7 +13,7 @@ My configuration and plugins for neovim using lazy.nvim as my plugins manager.
     * GNU grep, ripgrep for text matching
 * must have a modern version of neovim (i think around 0.10+ or 0.11+ is fine)
 
-## list of active plugins
+## List of active plugins
 * external
 	* mason-tools.nvim
 	* mason.nvim
@@ -63,7 +63,7 @@ My configuration and plugins for neovim using lazy.nvim as my plugins manager.
     * toggle
     * dim
 
-## to install in the future
+## Plugins I want to install in the future
 * dap.nvim
 	* dap-ui.nvim
 	* dap-virtual-text.nvim
@@ -213,12 +213,13 @@ Keys that do NOT use space (kept because they are native or standard): `gd`, `gD
 |gcc|toggle comment on current line|
 |gc|toggle comment on visual selection|
 
-> [!note] 
+> [!note] Note
 > There r more features for gc commands that i need to fully check on [https://github.com/nvim-mini/mini.nvim/blob/main/readmes/mini-comment.md](https://github.com/nvim-mini/mini.nvim/blob/main/readmes/mini-comment.md)
 
 ### nvim-ufo (folds)
 
-> [!note] Press `z` and wait with which-key to see the rest. The documentation is very outdated or thats what it resembles to me so i dont recommend going there to check for keybinds and configuration stuff
+> [!note] Note
+> Press `z` and wait with which-key to see the rest. The documentation is very outdated or thats what it resembles to me so i dont recommend going there to check for keybinds and configuration stuff
 
 | shortcut | action                                |
 | -------- | ------------------------------------- |
