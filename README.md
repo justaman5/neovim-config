@@ -1,11 +1,17 @@
 # neovim-config
-My configuration and plugins for neovim using lazy.nvim package manager.
+My configuration and plugins for neovim using lazy.nvim as my plugins manager.
 
 ## requirements
 * must have any nerd font installed (mine is FiraCode nerd font)
 * for some plugins (like snacks.image) you must be running neovim inside a terminal that supports the kitty image protocol (mine is ghostty)
-* must have, git, lazygit, obsidian (configure the vaults path in lua/config/obsidian.lua) and any clipboard manager like wl-clipboard
-* must have a modern version of neovim (i didnt check but around 0.10+ or 0.11+)
+* must have the following packages in your `PATH`:
+    * git
+    * lazygit
+    * obsidian vaults (optional, configure the vaults path in `lua/config/obsidian.lua`)
+    * a clipboard manager like wl-clipboard for wayland
+    * imagemagick for some plugins to display properly images
+    * GNU grep, ripgrep for text matching
+* must have a modern version of neovim (i think around 0.10+ or 0.11+ is fine)
 
 ## list of active plugins
 * external
@@ -16,20 +22,22 @@ My configuration and plugins for neovim using lazy.nvim package manager.
 	* lazydev.nvim
 	* mason-lpsconfig.nvim
 	* nvim-lpsconfig
-	* nvim-ufo.nvim
-    * trouble.nvim
+	* trouble.nvim
 * treesitter.nvim
     * treesitter-context
     * render-markdown.lua
+    * nvim-ufo.nvim
+* lazygit.nvim
 * bufferline.nvim
 * grapple.nvim
 * snipe.nvim
-* yanky.nvim
 * mini-move.nvim
 * mini-comment.nvim
+* match.nvim
 * colorizer.nvim
 * lualine.nvim
 * noice.nvim
+* yanky.nvim
 * persistence.nvim
 * which-key.nvim
 * todo-comments.nvim
@@ -55,20 +63,17 @@ My configuration and plugins for neovim using lazy.nvim package manager.
     * toggle
     * dim
 
-## to install / left to configure and learn
+## to install in the future
 * dap.nvim
 	* dap-ui.nvim
 	* dap-virtual-text.nvim
-* lazygit.nvim (INSTALLED BUT LEFT TO LEARN PROPERLY)
-* treesitter.lua
-    * flash.nvim
-    * srr.nvim
-    * treesitter-textobjects.lua
-    * treesitter-textobjects.lua
+* treesitter-plugins
+    * flash.nvim (?)
+    * treesitter-textobjects.lua (?)
+    * treesitter-textobjects.lua (?)
 
-## keybinds
 
-### Group index
+## Group index
 
 | group | meaning              | plugin / source             |
 | ----- | -------------------- | --------------------------- |
@@ -81,8 +86,11 @@ My configuration and plugins for neovim using lazy.nvim package manager.
 | t     | **t**erminal         | Snacks                      |
 | u     | **u**i toggles       | Snacks.toggle               |
 | n     | **n**otifications    | Snacks                      |
+| y     | yanking              | yanky.nvim                  |
 
+Keys that do NOT use space (kept because they are native or standard): `gd`, `gD`, `K`, `gcc`, `gc`, `za`/`zR`/`zM`..., `alt + hjkl`, `ctrl + hjkl`, `tab`, `shift + tab`.
 
+---
 
 ### f - Find (Snacks.picker)
 
@@ -122,6 +130,8 @@ My configuration and plugins for neovim using lazy.nvim package manager.
 | space + b p | Cycle backwards to the previous tagged buffer                      |
 | space + b r | Move the tab buffer to the right                                   |
 | space + b l | Move the tab buffer to the left                                    |
+| space + b f | Open match.nvim menu for find and replace                          |
+
 
 ### w - Windows / splits
 
@@ -173,12 +183,18 @@ My configuration and plugins for neovim using lazy.nvim package manager.
 
 ### u - UI toggles (snacks.toggle)
 
-|shortcut|action|
-|---|---|
-|space u l|toggle **l**ine numbers|
-|space u r|toggle **r**elative numbers|
-|space u i|toggle **i**ndent guides|
-|space u d|toggle **d**im mode|
+| shortcut  | action                      |
+| --------- | --------------------------- |
+| space u l | toggle **l**ine numbers     |
+| space u r | toggle **r**elative numbers |
+| space u i | toggle **i**ndent guides    |
+| space u d | toggle **d**im mode         |
+### y - yanking (yanky)
+
+| shortcut  | action                          |
+| --------- | ------------------------------- |
+| space y h | open yanky.nvim yanking history |
+
 
 ---
 
@@ -222,3 +238,59 @@ My configuration and plugins for neovim using lazy.nvim package manager.
 | enter         | enter buffer                 |
 | V             | open in vertical split       |
 | H             | open in horizontal split     |
+
+### match.nvim
+
+| shortcut | action                            |
+| -------- | --------------------------------- |
+| tab      | switch between search and replace |
+| esc      | close UI                          |
+
+#### search window
+
+| shortcut   | aciton                   |
+| ---------- | ------------------------ |
+| up arrow   | jump to the prev match   |
+| down arrow | jump to the next match   |
+| enter      | switch to replace window |
+
+#### replace window
+
+| shortcut | aciton                 |
+| -------- | ---------------------- |
+| enter    | replace all matches    |
+| up       | replace previous match |
+| down     | replace next match     |
+| ctrl - u | undo replacement       |
+| ctrl - r | redo replacement       |
+
+---
+## custom overrides
+
+### move between windows
+
+| shortcut          | action                                                                  |
+| ----------------- | ----------------------------------------------------------------------- |
+| ctrl + h, j, k, l | move between windows                                                    |
+| ctrl + u          | move the cursor up half the page size and keeping the cursor centered   |
+| ctrl + d          | move the cursor down half the page size and keeping the cursor centered |
+### window managment
+
+| shortcut   | action                    |
+| ---------- | ------------------------- |
+| space + wv | Split window vertically   |
+| space + wh | Split window horizontally |
+| space + we | make splits equal size    |
+| space + wx | close current split       |
+### Duplicate current line down / up in Normal mode
+
+| shortcut           | action         |
+| ------------------ | -------------- |
+| alt + shift + down | Copy line down |
+| alt + shift + up   | Copy line up   |
+### Duplicate selected lines down / up in Visual mode
+
+| shortcut           | action              |
+| ------------------ | ------------------- |
+| alt + shift + down | Copy selection down |
+| alt + shift + up   | Copy selection up   |
