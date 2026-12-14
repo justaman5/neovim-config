@@ -36,7 +36,7 @@ local LSP_ENSURE_INSTALLED = {
 	--"rust_analyzer",		--rust
 	--"gopls",				-- go, needs go installed in your system
 	"clangd",				-- C and C++
-	--"neocmake",			-- cmake
+	"neocmake",				-- cmake
 	--"autotools_ls"		-- Make, very lightweight and its a python package so needs python installed
 }
 local SERVER_CONFIGS = {
