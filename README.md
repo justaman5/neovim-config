@@ -23,6 +23,10 @@ read [plugins.md](docs/plugins.md) for the list of active plugins + plugins I wa
 | --- | --- |
 | ![Start screen](showcase/start-screen.png) | ![Editor](showcase/editor.png) |
 
+| Code editing | Split and autocomplete |
+| --- | --- |
+| ![Code editing](showcase/code-editing.png) | ![Split and autocomplete](showcase/split-and-autocomplete.png) |
+
 ## License
 
 MIT License
