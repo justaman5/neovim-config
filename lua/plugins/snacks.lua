@@ -107,6 +107,18 @@ local PICKER_OPTS = {
 	},
 }
 
+------------------------------// NOTIFIER \\----------------------------------
+
+local NOTIFIER_OPTS = {
+	enabled = true,
+	style = "fancy",       -- "compact" | "minimal" | "fancy"
+	timeout = 3000,
+	top_down = true,
+	margin = { top = 0, right = 1, bottom = 0 },
+	padding = true,
+	more_format = " ↓ %d lines ",
+}
+
 ------------------------------// DASHBOARD \\---------------------------------
 
 local DASHBOARD_WELCOME_MESSAGES = {
@@ -119,14 +131,16 @@ local DASHBOARD_WELCOME_MESSAGES = {
 	"\n\nAnother session begins, JustAMan.\n\nGrab a coffee, we are gonna make some commits today, right?\n\n",
 	"\n\nWorkspace loaded, JustAMan.\n\nWhat are we making today?\n\n",
 
+	-- the lines below are your imagination and cant be used as proof that im on drugs rn
 	"\n\nWelcome back, my love. JustAMan.\n\nMahiru says.\n\n",
 	"\n\nWelcome back, Master JustAMan.\n\nFrederica says.\n\n",
+	"\n\nYou're back. I saved you a seat, so don't make me regret it.\n\nNino says.\n\n",
 	"\n\nWelcome back, my love. JustAMan.\n\nMahiru says.\n\n",
 	"\n\nWelcome back, Master JustAMan.\n\nFrederica says.\n\n",
+	"\n\nYou're back. I saved you a seat, so don't make me regret it.\n\nNino says.\n\n",
 	"\n\nWelcome back, my love. JustAMan.\n\nMahiru says.\n\n",
 	"\n\nWelcome back, Master JustAMan.\n\nFrederica says.\n\n",
-	"\n\nWelcome back, my love. JustAMan.\n\nMahiru says.\n\n",
-	"\n\nWelcome back, Master JustAMan.\n\nFrederica says.\n\n",
+	"\n\nYou're back. I saved you a seat, so don't make me regret it.\n\nNino says.\n\n",
 }
 
 --just ignore im doing this here
@@ -186,13 +200,13 @@ return {
 		dashboard = DASHBOARD_OPTS,
 		picker = PICKER_OPTS,
 		explorer = EXPLORER_OPTS,
+		notifier = NOTIFIER_OPTS,
 
 		bigfile = { enabled = true },
 		image = { enabled = true },
 		bufdelete = { enabled = true },
 		indent = { enabled = true },
 		input = { enabled = true },
-		notifier = { enabled = true },
 		quickfile = { enabled = true },
 		scope = { enabled = true },
 		scroll = { enabled = true },
@@ -202,6 +216,7 @@ return {
 
 		zen = { enabled = false },
 		lazygit = { enabled = false },
+
 	},
 
 	keys = SNACKS_KEYBINDS,
