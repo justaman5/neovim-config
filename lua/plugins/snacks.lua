@@ -134,13 +134,16 @@ local DASHBOARD_WELCOME_MESSAGES = {
 	-- the lines below are your imagination and cant be used as proof that im on drugs rn
 	"\n\nWelcome back, my love. JustAMan.\n\nMahiru says.\n\n",
 	"\n\nWelcome back, Master JustAMan.\n\nFrederica says.\n\n",
-	"\n\nYou're back. I saved you a seat, so don't make me regret it.\n\nNino says.\n\n",
+	"\n\nYou're back, JustAMan.\nI saved you a seat, so don't make me regret it.\n\nNino says.\n\n",
 	"\n\nWelcome back, my love. JustAMan.\n\nMahiru says.\n\n",
 	"\n\nWelcome back, Master JustAMan.\n\nFrederica says.\n\n",
-	"\n\nYou're back. I saved you a seat, so don't make me regret it.\n\nNino says.\n\n",
+	"\n\nYou're back, JustAMan.\nI saved you a seat, so don't make me regret it.\n\nNino says.\n\n",
 	"\n\nWelcome back, my love. JustAMan.\n\nMahiru says.\n\n",
 	"\n\nWelcome back, Master JustAMan.\n\nFrederica says.\n\n",
-	"\n\nYou're back. I saved you a seat, so don't make me regret it.\n\nNino says.\n\n",
+	"\n\nYou're back, JustAMan.\nI saved you a seat, so don't make me regret it.\n\nNino says.\n\n",
+	"\n\nWelcome back, my love. JustAMan.\n\nMahiru says.\n\n",
+	"\n\nWelcome back, Master JustAMan.\n\nFrederica says.\n\n",
+	"\n\nYou're back, JustAMan.\nI saved you a seat, so don't make me regret it.\n\nNino says.\n\n",
 }
 
 --just ignore im doing this here
