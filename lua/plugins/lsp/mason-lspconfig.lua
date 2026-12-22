@@ -78,6 +78,10 @@ local SERVER_CONFIGS = {
 	}
 }
 
+-------------------------------------// VARIABLES \\-----------------------------------
+
+local augroup = vim.api.nvim_create_augroup("jman_config", { clear = false, })
+
 -------------------------------------------// HELPERS \\----------------------------------------
 
 local function setup_diagnostics()
@@ -164,6 +168,6 @@ return {
 			automatic_enable = true, -- calls vim.lsp.enable() for each installed server
 		})
 
-		vim.api.nvim_create_autocmd("LspAttach", { callback = on_lsp_attach })
+		vim.api.nvim_create_autocmd("LspAttach", { group = augroup, callback = on_lsp_attach })
 	end,
 }
