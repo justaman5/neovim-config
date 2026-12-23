@@ -2,6 +2,9 @@
 		mason-lspconfig: works like a translator for packages for mason, installs the packages and updates them
 --]]
 
+-- =========| EXTERNAL |=====================================================
+
+local icons = require("tools.icons")
 
 -- =========| VARIABLES |=========================================================
 
@@ -104,10 +107,10 @@ local function setup_diagnostics()
 
 		signs = {
 			text = {
-				[vim.diagnostic.severity.ERROR] = " ",
-				[vim.diagnostic.severity.WARN] = " ",
-				[vim.diagnostic.severity.INFO] = " ",
-				[vim.diagnostic.severity.HINT] = " ",
+				[vim.diagnostic.severity.ERROR] = icons.code_error,
+				[vim.diagnostic.severity.WARN] = icons.code_warn,
+				[vim.diagnostic.severity.INFO] = icons.code_info,
+				[vim.diagnostic.severity.HINT] = icons.code_hint,
 			},
 		},
 

@@ -5,11 +5,16 @@
 -- ========| EXTERNAL |======================================================
 
 local colorscheme_utils = require("tools.colorscheme")
+local icons_module = require("tools.icons")
 
 -- ========| HELPER FUNCTIONS |=============================================
 
 local function diagnostics_indicators(_, _, diagnostics_dict, _)
-	local icons = { error = " ", warning = " ", hint = " " }
+	local icons = {
+		error = icons_module.code_error,
+		warning = icons_module.code_warn,
+		hint = icons_module.code_hint
+	}
 	local parts = {}
 	if diagnostics_dict.error then
 		table.insert(parts, icons.error .. diagnostics_dict.error)
@@ -61,6 +66,11 @@ return {
 				buffer_visible = { bg = inactive, fg = dim },
 				close_button   = { bg = inactive, fg = dim },
 				modified       = { bg = inactive, fg = accent },
+
+				----------------- duplicate parent directory prefixes (e.g. config/ and plugins/)
+				duplicate				= { bg = inactive, fg = dim, italic = true, },
+				duplicate_visible		= { bg = inactive, fg = dim, italic = true, },
+				duplicate_selected		= { bg = accent, fg = base, italic = true, },
 
 				----------------- active tab
 				buffer_selected       = { bg = accent, fg = base, bold = true, italic = false },
