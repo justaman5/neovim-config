@@ -40,6 +40,7 @@ local function set_highlights(hl, c)
 	hl.NoiceCmdlinePopup =			{ bg = c.bg_float }
 	hl.NoiceCmdlinePopupBorder =	{ bg = c.bg_float, fg = c.border_highlight, }
 	hl.NoiceCmdlineIcon =			{ bg = c.bg_float, fg = c.border_highlight, }
+	hl.NoiceMini =					{ bg = c.bg_float, fg = c.border_highlight, }
 
 	hl.LazyGitBorder =				{ bg = c.bg_float, fg = c.border_highlight, }
 	hl.LazyGitFloat =				{ bg = c.bg_float, fg = c.fg, }

@@ -31,13 +31,16 @@ local TREESITTER_PARSERS = {
 	"vim",
 	"vimdoc",
 	"query",
+	"diff",
+	"printf",
+	"bash",
 	"markdown",
 	"markdown_inline",
 }
 
 -------------------------------------// VARIABLES \\-----------------------------------
 
-local augroup = vim.api.nvim_create_augroup("jman_config", { clear = false, })
+local autocmd_augroup = vim.api.nvim_create_augroup("jman_config", { clear = false, })
 
 -------------------------------------// HELPER FUNCTIONS \\---------------------------------
 
@@ -65,7 +68,7 @@ return {
 		-- enable treesitter highlighting automatically, skipping files > 250 KB
 		-- also disables the old regax engine from neovim, but fallbacks to it for big files or non installed file types
 		vim.api.nvim_create_autocmd("FileType", {
-			group = augroup,
+			group = autocmd_augroup,
 			callback = validate_activation,
 		})
 	end,

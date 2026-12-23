@@ -7,6 +7,7 @@
 
 -- private "layer" for our extmarks, so clearing it never touches other plugins
 local inactive_ns = vim.api.nvim_create_namespace("clangd_inactive")
+local autocmd_augroup = vim.api.nvim_create_augroup("jman_config", { clear = false, })
 
 -------------------------------------// UTILITY FUNCS \\-----------------------------------
 
@@ -77,10 +78,6 @@ local SERVER_CONFIGS = {
 		},
 	}
 }
-
--------------------------------------// VARIABLES \\-----------------------------------
-
-local augroup = vim.api.nvim_create_augroup("jman_config", { clear = false, })
 
 -------------------------------------------// HELPERS \\----------------------------------------
 
@@ -168,6 +165,6 @@ return {
 			automatic_enable = true, -- calls vim.lsp.enable() for each installed server
 		})
 
-		vim.api.nvim_create_autocmd("LspAttach", { group = augroup, callback = on_lsp_attach })
+		vim.api.nvim_create_autocmd("LspAttach", { group = autocmd_augroup, callback = on_lsp_attach })
 	end,
 }
