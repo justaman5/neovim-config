@@ -232,27 +232,23 @@ Keys that do NOT use space: kept because they are native or standard (`gd`, `gD`
 | space + wh | Split window horizontally |
 | space + we | make splits equal size    |
 | space + wx | close current split       |
-## Duplicate current line down / up in Normal mode
+## duplicate line/selection up and down
 
 | shortcut        | action         |
 | --------------- | -------------- |
 | alt + shift + j | Copy line down |
 | alt + shift + k | Copy line up   |
-## Duplicate selected lines down / up in Visual mode
-
-| shortcut        | action              |
-| --------------- | ------------------- |
 | alt + shift + j | Copy selection down |
 | alt + shift + k | Copy selection up   |
 
-## cursor / select
+## cursor & selection
 
 | shortcut | action                             |
 | -------- | ---------------------------------- |
 | df       | Delete word forward                |
 | dw       | Delete word backwards              |
 | ctrl + a | Select all text from cursor to top |
-## values
+## increment / decrement
 
 | shortcut | action           |
 | -------- | ---------------- |

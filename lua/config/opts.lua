@@ -1,44 +1,55 @@
 --[[
-		vim default options configurations file on load
+		Neovim default options
 --]]
 
+------ leader keys
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 
-vim.opt.nu = true
+------ ui
+vim.opt.termguicolors = true          -- 24-bit colors, i think its automatically detected and enabled but just in case
+vim.opt.number = true
 vim.opt.relativenumber = true
-vim.opt.cursorline = true
+vim.opt.cursorline = true             -- highlight current line
 vim.opt.cursorlineopt = "number"
+vim.opt.signcolumn = "yes"            -- always reserve space for signs
+vim.opt.wrap = false                  -- no line wrapping, scroll horizontally
+vim.opt.cmdheight = 0
+vim.opt.mouse = ""                    -- disable mouse support
 
+------ tabs & indentation
 vim.opt.tabstop = 4
 vim.opt.softtabstop = 4
 vim.opt.shiftwidth = 4
-vim.opt.expandtab = false
+vim.opt.expandtab = false             -- use real tabs, not spaces
+vim.opt.smartindent = true
 
-vim.opt.wrap = false -- lines dont wrap, scroll horizontally
-
-vim.opt.signcolumn = "yes" --always reserve space on the right number column for signs
-
---NOTE: make sure a clipboard tool exists. Neovim doesn't talk to the clipboard directly. It calls a helper program
---		for wayland use wl-clipboard 
-vim.opt.clipboard = "unnamedplus" --works with the system's clipboard
-
+------ splits
 vim.opt.splitright = true
 vim.opt.splitbelow = true
 
+------ clipboard
+-- neovim doesn't talk to the system's clipboard directly, it calls a helper program.
+-- for wayland use wl-clipboard.
+vim.opt.clipboard = "unnamedplus"
+
+------ folds
+-- foldcolumn 0: icons still show for folded sections, but no gutter is reserved.
 vim.o.fillchars = {
- 	eob = ' ', -- character after the line
- 	fold = ' ',
- 	foldopen = '', -- for open folds
- 	foldsep = ' ',
- 	foldinner = ' ',
-	foldclose = '' -- for closed folds 
+  eob        = ' ',
+  fold       = ' ',
+  foldopen   = '',
+  foldsep    = ' ',
+  foldinner  = ' ',
+  foldclose  = '',
 }
-
--- size of the fold column 0 > for fold icons to appear, they still with 0 appear in code atleast only for folded sections
--- maybe cuz some other plugin overrides it, but i put it at 0 cuz they appear in dashboard and i dont know any possible way to disable only for them
 vim.o.foldcolumn = '0'
-
 vim.o.foldlevel = 99
 vim.o.foldlevelstart = 99
-vim.o.foldenable = true -- enable folding by default 
+vim.o.foldenable = true
+
+------ files, backups & undo
+vim.opt.writebackup = false           -- no backup before writing
+vim.opt.swapfile = false              -- no swap files
+vim.opt.undofile = true               -- persistent undo
+vim.opt.undodir = vim.fn.expand("~/.cache/nvim/undodir")
