@@ -3,7 +3,7 @@
 
 			animate -> for doing animations with over 45 easing functions
 			bigfile -> disables certain stuff like lsp for very big files normally more than 1MB of size (more than 15,000 lines of code)
-			bufdelete -> closes buffers without closing the window layout
+			bufdelete -> save close buffers, if it cant close cuz of active changes or smt else, it prompts to discard or apply, also keeps windows layout
 			dashboard -> show a cool window when opening neovim
 			debug -> idk tbh i think it just helps debug plugins errors, useful for plugins devs
 			dim -> detects and highlights better where the blocks of code the cursor is pointing and makes the other blocks less visible
@@ -46,12 +46,21 @@ local function snacks_toggle_keybinds()
 
 	Snacks.toggle.dim():map("<leader>ud")
 	Snacks.toggle.indent():map("<leader>ui")
+
+	Snacks.toggle.diagnostics():map("<leader>uc")
+	if vim.lsp.inlay_hint then
+		Snacks.toggle.inlay_hints():map("<leader>uh")
+	end
 end
 
 local SNACKS_KEYBINDS = {
 	{ "<leader>ee", function() Snacks.explorer() end, desc = "Open file explorer"},
 	{ "<leader>er", function() Snacks.rename.rename_file() end, desc = "Fast rename current file"},
-	{ "<leader>bd", function() Snacks.bufdelete() end, desc = "Delete buffer keeping the window open"},
+
+	{ "<leader>bd", function() Snacks.bufdelete() end, desc = "Delete buffer" },
+	{ "<leader>bi", function() Snacks.bufdelete.invisible() end, desc = "Delete invisible buffers."},
+	{ "<leader>ba", function() Snacks.bufdelete.all() end, desc = "Delete all buffers."},
+	{ "<leader>bo", function() Snacks.bufdelete.other() end, desc = "Delete the other buffers except current one."},
 
 	-- snacks picker
 	{ "<leader>ff", function() Snacks.picker.files() end, desc = "Find files using [Snacks.picker]"},
@@ -166,9 +175,9 @@ local DASHBOARD_OPTS = {
 	sections = {
 		{ section = "header" },
 		{
-      	pane = 2,
+			pane = 2,
 			title = DASHBOARD_WELCOME_MESSAGES[math.random(1, #DASHBOARD_WELCOME_MESSAGES)],
-      	height = 5,
+			height = 5,
 			padding = 1,
     	},
 		{ section = "keys", gap = 1, padding = 1 },

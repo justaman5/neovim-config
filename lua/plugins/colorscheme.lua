@@ -32,6 +32,10 @@ local function set_highlights(hl, c)
 	hl.SignColumn =					{ bg = c.bg_dark } -- background color of the sign column (holds git diff bars, lsp errors/warns icons and such)
 	hl.CursorLineNr =				{ fg = "#FFFFFF", bg = c.bg_highlight, bold = true } -- the line where your cursor is currently on right now
 
+	hl.NormalFloat =				{ bg = c.bg_dark, fg = c.fg, }
+	hl.FloatBorder =				{ bg = c.bg_dark, fg = c.border_highlight, }
+	hl.MoreMsg =					{ bg = c.bg_dark, fg = c.border_highlight, }
+
 	hl.SnacksInputNormal =			{ bg = c.bg_float, fg = c.fg }
 	hl.SnacksInputBorder =			{ bg = c.bg_float, fg = c.border_highlight }
 	hl.SnacksInputTitle =			{ bg = c.bg_float, fg = c.border_highlight }
@@ -41,6 +45,7 @@ local function set_highlights(hl, c)
 	hl.NoiceCmdlinePopupBorder =	{ bg = c.bg_float, fg = c.border_highlight, }
 	hl.NoiceCmdlineIcon =			{ bg = c.bg_float, fg = c.border_highlight, }
 	hl.NoiceMini =					{ bg = c.bg_float, fg = c.border_highlight, }
+	hl.NoiceConfirm =				{ bg = c.bg_float, fg = c.border_highlight, }
 
 	hl.LazyGitBorder =				{ bg = c.bg_float, fg = c.border_highlight, }
 	hl.LazyGitFloat =				{ bg = c.bg_float, fg = c.fg, }

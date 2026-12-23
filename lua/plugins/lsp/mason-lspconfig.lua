@@ -76,7 +76,19 @@ local SERVER_CONFIGS = {
 			-- clangd sends the list of disabled ranges, we paint them
 			["textDocument/inactiveRegions"] = paint_inactive_regions,
 		},
-	}
+	},
+
+	------------------------------------------// all LSP
+	["*"] = {
+		capabilities = {
+			workspace = {
+				fileOperations = {
+					didRename = true,
+					willRename = true,
+				},
+			},
+        },
+	},
 }
 
 -------------------------------------------// HELPERS \\----------------------------------------
@@ -86,6 +98,7 @@ local function setup_diagnostics()
 		-- inline text at the end of the line with the diagnostic message
 		virtual_text = {
 			prefix = "󰀨 ",
+			source = "if_many",
 			spacing = 2,
 		},
 
@@ -111,7 +124,7 @@ end
 
 -- callback that sets keybinds for lsp only when lsp is enabled for that file
 local function on_lsp_attach(ev)
-	local opts = { buffer = ev.buf }
+	local opts = { buffer = ev.buf, silent = true, }
 	local client = vim.lsp.get_client_by_id(ev.data.client_id)
 
 	-- disable semantic tokens (highlighting styling like a treesitter), they cause lag and treesitters r better in general	
@@ -130,8 +143,17 @@ local function on_lsp_attach(ev)
 	opts.desc = "Go to definition"
 	vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
 
+	opts.desc = "Go to implementation"
+	vim.keymap.set("n", "gI", vim.lsp.buf.implementation, opts)
+
+	opts.desc = "Go to T[y]pe definition"
+	vim.keymap.set("n", "gY", vim.lsp.buf.type_definition, opts)
+
 	opts.desc = "Show documentation under cursor"
 	vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
+
+	opts.desc = "Signature help"
+	vim.keymap.set("n", "<c-k>", vim.lsp.buf.signature_help, opts)
 
 	opts.desc = "Force to restart the active LSP"
 	vim.keymap.set("n", "<leader>cR", "<cmd>lsp restart<CR>", opts)

@@ -21,9 +21,10 @@ The first letter is the _group_ (f = find, g = git...). The second is the *actio
 | u     | **u**i toggles       | Snacks.toggle               |
 | n     | **n**otifications    | Snacks                      |
 | y     | yanking              | yanky.nvim                  |
+| s     | sessions             | persistence.nvim            |
 
 Keys that do NOT use space: kept because they are native or standard (`gd`, `gD`, `K`, `gcc`, `gc`, `za`/`zR`/`zM`..., `alt + hjkl`, `ctrl + hjkl`, `tab`, `shift + tab`).
-(thanks Claude for this idea)
+
 ---
 
 # f - Find (Snacks.picker)
@@ -52,7 +53,7 @@ Keys that do NOT use space: kept because they are native or standard (`gd`, `gD`
 | tab         | next buffer                                                        |
 | shift + tab | previous buffer                                                    |
 | space b d   | **d**elete buffer, keep the window open                            |
-| space b x   | close buffer (`:bdelete`)                                          |
+| Ctrl + s    | save buffer                                                        |
 | space b h   | **h**ome: open Snacks.dashboard (fails if there are unsaved files) |
 | space + b t | Toggle tag on current buffer                                       |
 | space + b m | Toggle tags menu (grapple.nvim)                                    |
@@ -65,6 +66,9 @@ Keys that do NOT use space: kept because they are native or standard (`gd`, `gD`
 | space + b r | Move the tab buffer to the right                                   |
 | space + b l | Move the tab buffer to the left                                    |
 | space + b f | Open match.nvim menu for find and replace                          |
+| space + b i | Delete invisible buffers                                           |
+| space + b o | Delete other buffers except current one                            |
+| space + b a | Delete all buffers                                                 |
 
 
 # w - Windows / splits
@@ -85,6 +89,9 @@ Keys that do NOT use space: kept because they are native or standard (`gd`, `gD`
 | gd        | go to definition                                     |
 | gD        | go to declaration                                    |
 | K         | documentation under cursor                           |
+| gI        | Go to implementation                                 |
+| gY        | Go to type definition                                |
+| Ctrl + k  | Signature help                                       |
 | space c a | code **a**ctions                                     |
 | space c r | **r**ename symbol                                    |
 | space c d | line **d**iagnostics                                 |
@@ -123,12 +130,21 @@ Keys that do NOT use space: kept because they are native or standard (`gd`, `gD`
 | space u r | toggle **r**elative numbers |
 | space u i | toggle **i**ndent guides    |
 | space u d | toggle **d**im mode         |
+| space u c | toggle LSP diagnostics      |
+| space u h | toggle inlay LSP hints      |
 # y - yanking (yanky)
 
 | shortcut  | action                          |
 | --------- | ------------------------------- |
 | space y h | open yanky.nvim yanking history |
 
+# s - sessions (persistence.nvim)
+
+| shortcut  | action                    |
+| --------- | ------------------------- |
+| space s s | Select session            |
+| space s r | Restore last session      |
+| space s d | Dont save current session |
 
 ---
 
@@ -147,13 +163,12 @@ Keys that do NOT use space: kept because they are native or standard (`gd`, `gD`
 |gcc|toggle comment on current line|
 |gc|toggle comment on visual selection|
 
-> [!NOTE] 
+> [!note] 
 > There r more features for gc commands that i need to fully check on [https://github.com/nvim-mini/mini.nvim/blob/main/readmes/mini-comment.md](https://github.com/nvim-mini/mini.nvim/blob/main/readmes/mini-comment.md)
 
 ## nvim-ufo (folds)
 
-> [!NOTE] 
-> Press `z` and wait with which-key to see the rest. The documentation is very outdated or thats what it resembles to me so i dont recommend going there to check for keybinds and configuration stuff
+> [!note] Press `z` and wait with which-key to see the rest. The documentation is very outdated or thats what it resembles to me so i dont recommend going there to check for keybinds and configuration stuff
 
 | shortcut | action                                |
 | -------- | ------------------------------------- |
@@ -200,7 +215,7 @@ Keys that do NOT use space: kept because they are native or standard (`gd`, `gD`
 | ctrl - r | redo replacement       |
 
 ---
-# custom overrides
+# misc
 
 ## move between windows
 
@@ -219,13 +234,27 @@ Keys that do NOT use space: kept because they are native or standard (`gd`, `gD`
 | space + wx | close current split       |
 ## Duplicate current line down / up in Normal mode
 
-| shortcut           | action         |
-| ------------------ | -------------- |
-| alt + shift + down | Copy line down |
-| alt + shift + up   | Copy line up   |
+| shortcut        | action         |
+| --------------- | -------------- |
+| alt + shift + j | Copy line down |
+| alt + shift + k | Copy line up   |
 ## Duplicate selected lines down / up in Visual mode
 
-| shortcut           | action              |
-| ------------------ | ------------------- |
-| alt + shift + down | Copy selection down |
-| alt + shift + up   | Copy selection up   |
+| shortcut        | action              |
+| --------------- | ------------------- |
+| alt + shift + j | Copy selection down |
+| alt + shift + k | Copy selection up   |
+
+## cursor / select
+
+| shortcut | action                             |
+| -------- | ---------------------------------- |
+| df       | Delete word forward                |
+| dw       | Delete word backwards              |
+| ctrl + a | Select all text from cursor to top |
+## values
+
+| shortcut | action           |
+| -------- | ---------------- |
+| +        | Incremenet value |
+| -        | Decrement value  |
