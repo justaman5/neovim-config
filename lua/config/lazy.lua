@@ -2,7 +2,7 @@
 		lazy.nvim = the package manager to manage, install, update... packages 
 --]]
 
--- bootstrap lazy.nvim: install it if it's not on disk yet
+-- ==============================| bootstrap lazy.nvim: install it if it's not on disk yet
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
@@ -19,9 +19,10 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 		error("Failed to clone lazy.nvim:\n" .. out)
 	end
 end
+-- add lazy to runtime path so require("lazy") works
 vim.opt.rtp:prepend(lazypath)
 
--- setup lazy.nvim
+-- =============================| setup lazy.nvim
 require("lazy").setup({
 	spec = {
 		{ import = "plugins.external" },	-- must load external packages first

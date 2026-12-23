@@ -2,7 +2,7 @@
 		blink.cmp = package that helps with autocomplete with support for langauge servers
 --]]
 
-------------------------------------------// CONFIGURATION \\--------------------------------------------
+-- =============| CONFIGURATIONS |=========================================================
 
 -- lsp for lsp completion, path for path directory completion, snippets for short trigger that trigger actions, buffer for words on the active buffer
 local DEFAULTS_PROVIDERS = { "lsp", "path", "snippets", "buffer"}
@@ -19,6 +19,8 @@ local PROVIDERS_CONFIGS = {
 	path = { score_offset = 15 },
 	buffer = { score_offset = -10 },
 }
+
+-- ==========| PLUGIN |==================================================================
 
 return {
 	"saghen/blink.cmp",

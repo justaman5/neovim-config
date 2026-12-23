@@ -17,7 +17,7 @@
 --]]
 
 
----------------------------------// CONFIGURATION \\--------------------------------
+-- =============| CONFIGURATIONS |=============================================================
 
 local MAX_FILESIZE_FOR_TREESITTER = 250 * 1024 -- 250 KB around 7500+ lines of code (lines * bytes per line / 1024)
 local TREESITTER_PARSERS = {
@@ -38,11 +38,11 @@ local TREESITTER_PARSERS = {
 	"markdown_inline",
 }
 
--------------------------------------// VARIABLES \\-----------------------------------
+-- ===========| VARIABLES |================================================================
 
 local autocmd_augroup = vim.api.nvim_create_augroup("jman_config", { clear = false, })
 
--------------------------------------// HELPER FUNCTIONS \\---------------------------------
+-- ===========| HELPER FUNCTIONS |=========================================================
 
 local function validate_activation(args)
 	local success, stats = pcall(vim.uv.fs_stat, vim.api.nvim_buf_get_name(args.buf))
@@ -51,8 +51,7 @@ local function validate_activation(args)
 	pcall(vim.treesitter.start, args.buf) -- pcall, ignores filetpes with no parser
 end
 
----------------------------------------// PLUGIN \\---------------------------------------
-
+-- ===========| PLUGIN |==================================================================
 
 return {
 	"nvim-treesitter/nvim-treesitter", -- the tree-sitter CLI must be installed via the system package manager or mason

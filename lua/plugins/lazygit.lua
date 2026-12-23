@@ -3,13 +3,13 @@
 		note that u must have the lazygit package installed via your system's package manager
 --]]
 
-----------------------------------// CONFIG \\-------------------------------
+-- ========| KEYBINDS |================================================
 
 local LAZYGIT_KEYS = {
    { "<leader>lg", "<cmd>LazyGit<cr>", desc = "LazyGit" }
 }
 
----------------------------------// PLUGIN \\----------------------------------
+-- ========| PLUGIN |==================================================
 
 return {
 	"kdheepak/lazygit.nvim",

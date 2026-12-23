@@ -2,7 +2,7 @@
 		set colorscheme for neovim
 --]]
 
-------------------------------------------// CONFIG \\-------------------------------------
+-- ========| CONFIG |============================================================
 
 local NOTIFICATIONS_COLOR_GROUPS = {
 	"SnacksNotifierInfo",
@@ -62,7 +62,7 @@ local function set_highlights(hl, c)
 	for _, group in next, NOTIFICATIONS_COLOR_GROUPS do hl[group] = { bg = c.bg_float } end
 end
 
------------------------------------// PLUGIN \\-----------------------------------
+-- ==========| PLUGIN |=========================================================
 
 return {
 	"folke/tokyonight.nvim",

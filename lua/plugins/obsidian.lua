@@ -1,8 +1,8 @@
---------------------------------// EXTERNAL \\-----------------------------
+-- ========| EXTERNAL |================================================
 
 local obsidian_files_utils = require("tools.obsidian-files")
 
--------------------------------// PLUGIN \\-------------------------------
+-- ========| PLUGIN |=================================================
 
 return {
 	"obsidian-nvim/obsidian.nvim",
@@ -11,7 +11,7 @@ return {
 	ft = "markdown",
 
 	opts = {
-		workspaces = obsidian_files_utils.workspaces(),
+		workspaces = obsidian_files_utils.vaults(),
 		legacy_commands = false,
 	},
 }

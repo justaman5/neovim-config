@@ -36,12 +36,12 @@ vim.opt.clipboard = "unnamedplus"
 ------ folds
 -- foldcolumn 0: icons still show for folded sections, but no gutter is reserved.
 vim.o.fillchars = {
-  eob        = ' ',
-  fold       = ' ',
-  foldopen   = '',
-  foldsep    = ' ',
-  foldinner  = ' ',
-  foldclose  = '',
+	eob        = ' ',
+	fold       = ' ',
+	foldopen   = '',
+	foldsep    = ' ',
+	foldinner  = ' ',
+	foldclose  = '',
 }
 vim.o.foldcolumn = '0'
 vim.o.foldlevel = 99

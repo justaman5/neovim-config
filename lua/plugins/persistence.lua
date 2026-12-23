@@ -9,7 +9,6 @@ return {
 	"folke/persistence.nvim",
 	event = "BufReadPre", -- this will only start session saving when an actual file was opened
 
-	-- stylua: ignore
     keys = {
 		{ "<leader>ss", function() require("persistence").select() end,desc = "Select Session" },
 		{ "<leader>sr", function() require("persistence").load({ last = true }) end, desc = "Restore Last Session" },

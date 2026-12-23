@@ -1,8 +1,12 @@
+-- =========| EXTERNAL |===============================================
+
 local obsidian_configs = require("config.obsidian")
+
+-- =========| MODULE |===============================================
+
 local M = {}
 
-
-M.workspaces = function()
+M.vaults = function()
 	local workspaces = {}
 
 	for name, _ in vim.fs.dir(obsidian_configs.VAULTS_PATH) do

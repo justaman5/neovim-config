@@ -34,11 +34,11 @@
 	TODO: replace the git thing on the dashboard for an obsidian.nvim menu
 --]]
 
----------------------------------// EXTERNAL \\-----------------------------------
+-- ===========| EXTERNAL |===========================================================
 
 local obsidian_files_utils = require("tools.obsidian-files")
 
----------------------------------// SNACKS KEYBINDS \\-------------------------------
+-- ===========| KEYBINDS |===========================================================
 
 local function snacks_toggle_keybinds()
 	Snacks.toggle.option("relativenumber", { name = "Relative number" }):map("<leader>ur")
@@ -89,14 +89,14 @@ local SNACKS_KEYBINDS = {
 }
 
 
---------------------------------// EXPLORER \\--------------------------------
+-- ==========| EXPLORER |====================================================
 
 local EXPLORER_OPTS = {
 	enabled = true,
 	hidden = true,
 }
 
----------------------------------// PICKER \\--------------------------------
+-- =========| PICKER |======================================================
 
 local PICKER_OPTS = {
 	enabled = true,
@@ -116,7 +116,7 @@ local PICKER_OPTS = {
 	},
 }
 
-------------------------------// NOTIFIER \\----------------------------------
+-- =======| NOTIFIER |=====================================================
 
 local NOTIFIER_OPTS = {
 	enabled = true,
@@ -128,7 +128,7 @@ local NOTIFIER_OPTS = {
 	more_format = " ↓ %d lines ",
 }
 
-------------------------------// DASHBOARD \\---------------------------------
+-- ======| DASHBOARD |=====================================================
 
 local DASHBOARD_WELCOME_MESSAGES = {
 	"\n\nWelcome back, JustAMan.\n\nReady to pick up where you left off?\n\n",
@@ -200,7 +200,8 @@ local DASHBOARD_OPTS = {
 	},
 }
 
-----------------------------// PLUGIN \\------------------------------
+-- =========| PLUGIN |================================================
+
 return {
 	"folke/snacks.nvim",
 

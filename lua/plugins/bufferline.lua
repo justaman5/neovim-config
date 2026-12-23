@@ -2,11 +2,11 @@
 		bufferline.lua = shows a topbar for all active open files/buffers 
 --]]
 
---------------------------------// EXTERNAL \\-----------------------------------
+-- ========| EXTERNAL |======================================================
 
 local colorscheme_utils = require("tools.colorscheme")
 
------------------------------// HELPER FUNCTIONS \\-----------------------------
+-- ========| HELPER FUNCTIONS |=============================================
 
 local function diagnostics_indicators(_, _, diagnostics_dict, _)
 	local icons = { error = " ", warning = " ", hint = " " }
@@ -23,7 +23,7 @@ local function diagnostics_indicators(_, _, diagnostics_dict, _)
 	return table.concat(parts, " ")
 end
 
---------------------------------// PLUGIN \\------------------------------------
+-- ========| PLUGIN |=======================================================  
 
 return {
 	"akinsho/bufferline.nvim",

@@ -9,7 +9,7 @@ return {
 	"gbprod/yanky.nvim",
 	opts = {
 		ring = {
-			history_length = 30, -- default is 100, i dont need that much
+			history_length = 20, -- default is 100, i dont need that much
 		},
 		highlight = {
 			on_put = true,

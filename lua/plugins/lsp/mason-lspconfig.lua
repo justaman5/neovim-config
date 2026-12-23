@@ -3,13 +3,13 @@
 --]]
 
 
-------------------------------------------// VARIABLES \\------------------------------------
+-- =========| VARIABLES |=========================================================
 
 -- private "layer" for our extmarks, so clearing it never touches other plugins
 local inactive_ns = vim.api.nvim_create_namespace("clangd_inactive")
 local autocmd_augroup = vim.api.nvim_create_augroup("jman_config", { clear = false, })
 
--------------------------------------// UTILITY FUNCS \\-----------------------------------
+-- =========| HELPER |==============================================================
 
 -- clangd sends the list of disabled ranges (#if 0, undefined #ifdef...), we paint them
 local function paint_inactive_regions(_, result)
@@ -30,7 +30,7 @@ local function paint_inactive_regions(_, result)
 	end
 end
 
---------------------------------------------// CONFIGS \\---------------------------------------
+-- =========| CONFIGS |==========================================================
 
 local LSP_ENSURE_INSTALLED = {
 	"lua_ls",				-- lua
@@ -41,7 +41,7 @@ local LSP_ENSURE_INSTALLED = {
 	--"autotools_ls"		-- Make, very lightweight and its a python package so needs python installed
 }
 local SERVER_CONFIGS = {
-	---------------------------------------------// lua_ls
+	-- =============================================| lua-ls
 	lua_ls = {
 		settings = {
 			Lua = {
@@ -51,7 +51,7 @@ local SERVER_CONFIGS = {
 			},
 		},
 	},
-	---------------------------------------------// clangd
+	-- =============================================| clangd
 	clangd = {
 		cmd = {
 			"clangd",
@@ -78,7 +78,7 @@ local SERVER_CONFIGS = {
 		},
 	},
 
-	------------------------------------------// all LSP
+	-- ==========================================| all LSP
 	["*"] = {
 		capabilities = {
 			workspace = {
@@ -91,7 +91,7 @@ local SERVER_CONFIGS = {
 	},
 }
 
--------------------------------------------// HELPERS \\----------------------------------------
+-- ==========| HELPER FUNCTIONS |===========================================================
 
 local function setup_diagnostics()
 	vim.diagnostic.config({
@@ -168,7 +168,7 @@ local function on_lsp_attach(ev)
 	vim.keymap.set("n", "<leader>cd", vim.diagnostic.open_float, opts)
 end
 
------------------------------------------// PLUGINS \\------------------------------------------
+-- ======| PLUGINS |==================================================================
 
 return {
 	"mason-org/mason-lspconfig.nvim",
