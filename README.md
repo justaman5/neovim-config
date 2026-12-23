@@ -13,8 +13,8 @@ My configuration and plugins for neovim using lazy.nvim as my plugins manager.
     * GNU grep, ripgrep for text matching
 * must have a modern version of neovim (i think around 0.10+ or 0.11+ is fine)
 
-read [keybinds.md](docs/keybinds.md) for keybinds.
-read [plugins.md](docs/plugins.md) for the list of active plugins + plugins I want to install in the future.
+* read [keybinds.md](docs/keybinds.md) for keybinds.
+* read [plugins.md](docs/plugins.md) for the list of active plugins + plugins I want to install in the future.
 
 
 ## Showcase
