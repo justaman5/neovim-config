@@ -5,7 +5,7 @@
 -- ========| EXTERNAL |======================================================
 
 local colorscheme_utils = require("tools.colorscheme")
-local icons_module = require("tools.icons")
+local icons_module = require("config.icons")
 
 -- ========| HELPER FUNCTIONS |=============================================
 

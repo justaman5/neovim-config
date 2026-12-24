@@ -4,7 +4,7 @@
 
 -- =========| EXTERNAL |=====================================================
 
-local icons = require("tools.icons")
+local icons = require("config.icons")
 
 -- =========| VARIABLES |=========================================================
 
