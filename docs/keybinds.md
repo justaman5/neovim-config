@@ -257,3 +257,8 @@ Keys that do NOT use space: kept because they are native or standard (`gd`, `gD`
 | -------- | ---------------- |
 | +        | Incremenet value |
 | -        | Decrement value  |
+## comment separators
+
+| shortcut | action                    |
+| -------- | ------------------------- |
+| gl       | Add a line code separator |

@@ -49,3 +49,6 @@ opts.desc = "Select all text from cursor to top";		keymap.set("n", "<C-a>", "gg<
 -- ==============| increment / decrement
 opts.desc = "Increment value"; opts.remap = false;		keymap.set("n", "+", "<C-a>", opts)
 opts.desc = "Decrement value"; opts.remap = true;		keymap.set("n", "-", "<C-x>", opts)
+
+-- ==============| comment separators 
+opts.desc = "Add a line comment separator";				keymap.set("n", "gl", comment_separator.line_separator, opts)
