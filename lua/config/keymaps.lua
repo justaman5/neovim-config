@@ -31,6 +31,7 @@ opts.desc = "Move the buffer tab to the right";			keymap.set("n", "<leader>br", 
 opts.desc = "Move the buffer tab to the left";			keymap.set("n", "<leader>bl", "<cmd>BufferLineMovePrev<CR>", opts)
 
 opts.desc = "Write current buffer";						keymap.set({"n", "v"}, "<C-s>", "<cmd>write<CR><esc>", opts)
+opts.desc = "Close current buffer and window";			keymap.set("n", "<space>bD", "<cmd>bd<CR>", opts)
 
 -- ==============| duplicate lines and selections
 opts.desc = "Copy line down";							keymap.set("n", "<A-S-j>", "<cmd>t.<CR>", opts)

@@ -37,6 +37,8 @@
 -- ===========| EXTERNAL |===========================================================
 
 local obsidian_files_utils = require("tools.obsidian-files")
+local projects_utils = require("tools.projects")
+local persistence = require("persistence")
 
 -- ===========| KEYBINDS |===========================================================
 
@@ -70,10 +72,12 @@ local SNACKS_KEYBINDS = {
 	{ "<leader>fk", function() Snacks.picker.keymaps({ layout = "ivy"}) end, desc = "Search keymaps using [Snacks.picker]"},
 	{ "<leader>ft", function() Snacks.picker.colorschemes({ layout = "ivy"}) end, desc = "Pick Color Schemes"},
 	{ "<leader>fh", function() Snacks.picker.help() end, desc = "Help pages" },
+	{ "<leader>fu", function() Snacks.picker.undo({ layout = "ivy"}) end, desc = "View the file's undotree"},
 	{ "<leader>gb", function() Snacks.picker.git_branches({ layout = "select"}) end, desc = "Pick and switch git branches"},
 
 	--terminal stuff
 	{ "<leader>tn", function() Snacks.terminal.open(nil, { cwd = vim.fn.getcwd(), }) end, desc = "Open new terminal in cwd"},
+	{ "<leader>tN", function() Snacks.terminal.open(nil, { cwd = vim.fn.expand("~"), }) end, desc = "Open new terminal in root"},
 	{ "<leader>tt", function() Snacks.terminal.toggle() end, desc = "Toggle new terminal"},
 
 	--other utilities
@@ -166,7 +170,9 @@ local DASHBOARD_OPTS = {
 			{ icon = " ", key = "g", desc = "Find Text", action = ":lua Snacks.dashboard.pick('live_grep')" },
 			{ icon = " ", key = "r", desc = "Recent Files", action = ":lua Snacks.dashboard.pick('oldfiles')" },
 			{ icon = " ", key = "c", desc = "Config", action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})" },
-			{ icon = " ", key = "s", desc = "Restore Session", section = "session" },
+			{ icon = " ", key = "p", desc = "Projects", action = projects_utils.projects_picker },
+			--{ icon = " ", key = "s", desc = "Restore Session", section = "session" },
+			{ icon = " ", key = "s", desc = "Restore a session", action = persistence.select },
 			{ icon = "󰒲 ", key = "L", desc = "Lazy", action = ":Lazy", enabled = package.loaded.lazy ~= nil },
 			{ icon = "󰏓 ", key = "m", desc = "Mason", action = ":Mason", },
 			{ icon = " ", key = "q", desc = "Quit", action = ":qa" },

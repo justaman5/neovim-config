@@ -1,5 +1,8 @@
 # neovim-config
 My configuration and plugins for neovim using lazy.nvim as my plugins manager.
+Compared to other public configs like [LazyVim](https://www.lazyvim.org/) that add a bunch of plugins and options, mine is very minimal
+cause I like to keep it that way, and only add what I actually need.
+And for stuff like this I like keeping it organized in my way so It's easier to modify stuff in the future.
 
 ## Requirements
 * must have any nerd font installed (mine is FiraCode nerd font)
@@ -11,6 +14,7 @@ My configuration and plugins for neovim using lazy.nvim as my plugins manager.
     * a clipboard manager like wl-clipboard for wayland
     * imagemagick for some plugins to display properly images
     * GNU grep, ripgrep for text matching
+    * fd-find
 * must have a modern version of neovim (i think around 0.10+ or 0.11+ is fine)
 
 ## Extras

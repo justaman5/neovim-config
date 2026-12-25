@@ -38,6 +38,7 @@ Keys that do NOT use space: kept because they are native or standard (`gd`, `gD`
 | space f k | find **k**eymaps                              |
 | space f h | find **h**elp pages                           |
 | space f t | find **t**hemes (colorschemes)                |
+| space f u | undo tree of current file                     |
 
 # e - Explorer / files
 
@@ -69,6 +70,7 @@ Keys that do NOT use space: kept because they are native or standard (`gd`, `gD`
 | space + b i | Delete invisible buffers                                           |
 | space + b o | Delete other buffers except current one                            |
 | space + b a | Delete all buffers                                                 |
+| space + b D | Delete buffer and window                                           |
 
 
 # w - Windows / splits
@@ -113,7 +115,8 @@ Keys that do NOT use space: kept because they are native or standard (`gd`, `gD`
 
 |shortcut|action|
 |---|---|
-|space t n|**n**ew terminal window|
+|space t n|**n**ew terminal window in cwd|
+|space t N|**n**ew terminal window in root|
 |space t t|**t**oggle terminal|
 
 # n - Notifications (snacks)
