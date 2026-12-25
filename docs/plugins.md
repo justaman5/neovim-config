@@ -49,10 +49,11 @@
     * dim
 
 # to install in the future
+* cmake-tools.nvim
 * dap.nvim
 	* dap-ui.nvim
 	* dap-virtual-text.nvim
 * treesitter-plugins
-    * flash.nvim (?)
-    * treesitter-textobjects.lua (?)
-    * treesitter-textobjects.lua (?)
+    * flash.nvim (?) -- must have free time to check this
+    * treesitter-textobjects.lua (?) -- must have free time to check this
+    * treesitter-textobjects.lua (?) -- must have free time to check this
