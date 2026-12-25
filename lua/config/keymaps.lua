@@ -1,3 +1,5 @@
+local comment_separator = require("tools.code-separator")
+
 local keymap = vim.keymap
 local opts = { silent = true, remap = true, }
 -- silent: avoids the cmd flash thing for keymaps that use the cmd
