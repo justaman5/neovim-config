@@ -12,8 +12,16 @@ return {
 	},
 
 	opts = {
+		-- language servers are here instead of mason-lspconfig cuz lspconfig doesnt provide auto update and mason-tools does
 		ensure_installed = {
-			"tree-sitter-cli" -- tree-sitter-cli, currently ubuntu version is a bit older compared to the one that nvim-treesitter needs
+			"tree-sitter-cli", -- tree-sitter-cli, currently ubuntu version is a bit older compared to the one that nvim-treesitter needs
+
+			"lua_ls",			-- lua
+			--"rust_analyzer",		--rust
+			--"gopls",				-- go, needs go installed in your system
+			"clangd",			-- C and C++
+			"neocmake",			-- cmake
+			--"autotools_ls"		-- Make, very lightweight and its a python package so needs python installed
 		},
 
 		run_on_start = true,

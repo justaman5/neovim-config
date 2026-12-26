@@ -35,14 +35,6 @@ end
 
 -- =========| CONFIGS |==========================================================
 
-local LSP_ENSURE_INSTALLED = {
-	"lua_ls",				-- lua
-	--"rust_analyzer",		--rust
-	--"gopls",				-- go, needs go installed in your system
-	"clangd",				-- C and C++
-	"neocmake",				-- cmake
-	--"autotools_ls"		-- Make, very lightweight and its a python package so needs python installed
-}
 local SERVER_CONFIGS = {
 	-- =============================================| lua-ls
 	lua_ls = {
@@ -186,7 +178,6 @@ return {
 		setup_servers() -- must run BEFORE mason-lspconfig enables the servers
 
 		require("mason-lspconfig").setup({
-			ensure_installed = LSP_ENSURE_INSTALLED,
 			automatic_enable = true, -- calls vim.lsp.enable() for each installed server
 		})
 
