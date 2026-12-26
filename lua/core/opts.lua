@@ -43,14 +43,14 @@ vim.o.fillchars = {
 	foldinner  = ' ',
 	foldclose  = '',
 }
-vim.o.foldcolumn = '0'
-vim.o.foldlevel = 99
-vim.o.foldlevelstart = 99
-vim.o.foldenable = true
+vim.opt.foldcolumn = '0'
+vim.opt.foldlevel = 99
+vim.opt.foldlevelstart = 99
+vim.opt.foldenable = true
 
 -- =============| files, backups & undo
 vim.opt.writebackup = false           -- no backup before writing
 vim.opt.swapfile = false              -- no swap files
 vim.opt.undofile = true               -- persistent undo
---vim.opt.undolevels = 1000			  -- maximum undo steps kept in memory
+vim.opt.undolevels = 600			  -- maximum undo steps kept in memory
 vim.opt.undodir = vim.fn.expand("~/.cache/nvim/undodir")
