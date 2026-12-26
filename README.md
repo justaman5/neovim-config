@@ -9,13 +9,14 @@ And for stuff like this I like keeping it organized in my way so It's easier to 
 * for some plugins (like snacks.image) you must be running neovim inside a terminal that supports the kitty image protocol (mine is ghostty)
 * must have the following packages in your `PATH`:
     * git
-    * lazygit for the lazygit.nvim plugin
-    * a projects folder (optional, configure the projects folder path in `lua/config/projects.lua`)
-    * obsidian vaults (optional, configure the vaults path in `lua/config/obsidian.lua`)
-    * a clipboard manager like wl-clipboard for wayland
+    * lazygit for the lazygit.nvim plugin.
+    * a projects folder (optional, configure the projects folder path in `lua/config/projects.lua`).
+    * obsidian vaults (optional, configure the vaults path in `lua/config/obsidian.lua`).
+    * a clipboard manager like wl-clipboard for wayland.
     * imagemagick for the image plugins to easily display images of different filetypes.
-    * ripgrep for text patterns searches
-    * fd-find for fast files searches
+    * ripgrep for text patterns searches.
+    * fd-find for fast files searches.
+    * a `C` compiler for compiling the parsers downloaded by `nvim-treesitter` plugin.
 * must have a modern version of neovim (i think around 0.10+ or 0.11+ is fine)
 * optional: have a terminal and screen that supports 24-bit colors for proper gradients display.
 
