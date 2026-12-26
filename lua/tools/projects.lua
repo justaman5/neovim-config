@@ -51,18 +51,15 @@ end
 
 ---projects entry for the snacks dashboard
 M.projects_picker = function()
-	Snacks.picker({
-		title = "Projects",
-		layout = { preset = "select", preview = "main" },
-		items = M.projects(),
-		format = function(item, _)
-			return { { item.text } }
+	vim.ui.select(M.projects(), {
+		prompt = "Select a project: ",
+		format_item = function(item)
+			return item.text
 		end,
-		confirm = function(picker, item)
-			picker:close()
-			item.action()
-		end,
-	})
+		}, function(item)
+			if item then item.action() end
+		end
+	)
 end
 
 return M
