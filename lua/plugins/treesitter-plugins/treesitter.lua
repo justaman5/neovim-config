@@ -36,6 +36,8 @@ local TREESITTER_PARSERS = {
 	"bash",
 	"markdown",
 	"markdown_inline",
+	"yaml",
+	"toml",
 }
 
 -- ===========| VARIABLES |================================================================
