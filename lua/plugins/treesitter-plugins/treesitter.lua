@@ -27,17 +27,24 @@ local TREESITTER_PARSERS = {
 	"rust",
 	"cmake",
 	"lua",
+
 	"json",
 	"vim",
 	"vimdoc",
+
 	"query",
 	"diff",
 	"printf",
+
 	"bash",
+	"zsh",
+
 	"markdown",
 	"markdown_inline",
+
 	"yaml",
 	"toml",
+
 	"glsl",
 }
 
