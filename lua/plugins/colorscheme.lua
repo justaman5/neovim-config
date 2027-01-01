@@ -1,8 +1,8 @@
---[[
-		set colorscheme for neovim
---]]
+-- --[[
+-- 		set colorscheme for neovim
+-- --]]
 
--- ========| CONFIG |============================================================
+-- -- ========| CONFIG |============================================================
 
 local NOTIFICATIONS_COLOR_GROUPS = {
 	"SnacksNotifierInfo",
@@ -87,3 +87,66 @@ return {
 		vim.cmd("colorscheme tokyonight-night")
 	end,
 }
+
+-- ---@param c CtpColors<CtpColor>
+-- ---@return table<string, table<string, string>>
+-- local function custom_highlights(c)
+-- 	-- line numbers color
+-- 	local hl = {}
+--
+-- 	hl.LineNr = { fg = c.overlay0, bg = c.mantle }
+-- 	hl.LineNrAbove = { fg = c.overlay0, bg = c.mantle }
+-- 	hl.LineNrBelow = { fg = c.overlay0, bg = c.mantle }
+-- 	hl.SignColumn = { bg = c.mantle }
+-- 	hl.CursorLineNr = { fg = c.lavender, bg = c.surface1, bold = true }
+--
+-- 	hl.NormalFloat = { bg = c.mantle, fg = c.text }
+-- 	hl.FloatBorder = { bg = c.mantle, fg = c.blue }
+-- 	hl.MoreMsg = { bg = c.mantle, fg = c.blue }
+--
+-- 	hl.SnacksInputNormal = { bg = c.mantle, fg = c.text }
+-- 	hl.SnacksInputBorder = { bg = c.mantle, fg = c.blue }
+-- 	hl.SnacksInputTitle = { bg = c.mantle, fg = c.blue }
+-- 	hl.SnacksNotifierHistory = { bg = c.mantle, fg = c.text }
+--
+-- 	hl.NoiceCmdlinePopup = { bg = c.mantle }
+-- 	hl.NoiceCmdlinePopupBorder = { bg = c.mantle, fg = c.blue }
+-- 	hl.NoiceCmdlineIcon = { bg = c.mantle, fg = c.blue }
+-- 	hl.NoiceMini = { bg = c.mantle, fg = c.blue }
+-- 	hl.NoiceConfirm = { bg = c.mantle, fg = c.blue }
+--
+-- 	hl.LazyGitBorder = { bg = c.mantle, fg = c.blue }
+-- 	hl.LazyGitFloat = { bg = c.mantle, fg = c.text }
+--
+-- 	hl.ClangdInactiveRegions = { fg = c.overlay1, italic = true }
+--
+-- 	hl.MatchParen = {
+-- 		fg = c.mauve,
+-- 		bg = c.surface0,
+-- 		bold = true,
+-- 	}
+--
+-- 	for _, group in next, NOTIFICATIONS_COLOR_GROUPS do hl[group] = { bg = c.mantle } end
+--
+-- 	return hl
+-- end
+--
+-- return {
+-- 	"catppuccin/nvim",
+-- 	name = "catppuccin",
+--
+-- 	lazy = false,
+-- 	priority = 1000,
+--
+-- 	opts = {
+-- 		flavour = "mocha",
+-- 		transparent_background = true,
+--
+-- 		custom_highlights = custom_highlights,
+-- 	},
+--
+-- 	config = function(_, opts)
+-- 		require("catppuccin").setup(opts)
+-- 		vim.cmd("colorscheme catppuccin-nvim")
+-- 	end
+-- }
