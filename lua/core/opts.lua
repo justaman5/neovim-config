@@ -16,6 +16,8 @@ vim.opt.signcolumn = "yes"            -- always reserve space for signs
 vim.opt.wrap = false                  -- no line wrapping, scroll horizontally
 vim.opt.cmdheight = 0
 vim.opt.mouse = ""                    -- disable mouse support
+vim.opt.scrolloff = 5             -- min lines to show above and below the cursor
+--vim.opt.winborder = "rounded"     -- needs Neovim 0.11+
 
 -- ===============| tabs & indentation
 vim.opt.tabstop = 4
@@ -27,6 +29,7 @@ vim.opt.smartindent = true
 -- ==============| splits
 vim.opt.splitright = true
 vim.opt.splitbelow = true
+vim.opt.laststatus = 3            -- one status bar for all splits
 
 -- ==============| clipboard
 -- neovim doesn't talk to the system's clipboard directly, it calls a helper program.
